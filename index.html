@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우리말 패치 아카이브 — 게임 한글패치 모음</title>
+<meta name="description" content="비공식 유저 게임 한글패치를 무료로 배포합니다. 지원 버전과 변경 내역을 확인하세요.">
+<link rel="stylesheet" href="style.css">
+<script src="data.js"></script>
+<script src="common.js"></script>
+</head>
+<body>
+<div class="layout">
+<main>
+  <div class="eyebrow" id="eyebrow"></div>
+  <h1>게임 한글패치 아카이브</h1>
+  <p class="lead">직접 만든 비공식 한글패치를 한곳에 모았습니다. 모든 파일은 GitHub Releases에서 받으며, 패치마다 대상 게임 버전과 변경 내역을 함께 확인하세요.</p>
+  <div class="stats" id="stats"></div>
+
+  <div class="feature" id="feature"></div>
+
+  <div class="toolbar" id="list">
+    <h2 class="sec-title">전체 패치<small id="count"></small></h2>
+    <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="게임 검색 (한글/영문)" aria-label="게임 검색"></label>
+    <div class="seg" id="seg">
+      <button class="on" data-s="all">전체</button><button data-s="done">배포 중</button><button data-s="wip">부분 번역</button><button data-s="plan">준비 중</button>
+    </div>
+  </div>
+  <div class="list">
+    <div class="list-head"><span>게임</span><span>상태</span><span>패치 버전</span><span>용량</span><span>업데이트</span><span></span></div>
+    <div id="rows"></div>
+  </div>
+
+  <div class="cols">
+    <div class="panel"><h3>최근 소식 <a href="notices.html">전체 보기 →</a></h3><ul class="log" id="news"></ul></div>
+    <div class="panel" id="faq"><h3>자주 묻는 질문</h3>
+      <details><summary>게임이 업데이트되면 패치가 깨져요.</summary><p>게임 업데이트 후 보통 1~3일 안에 대응 버전을 올립니다. 공지사항을 확인해 주세요.</p></details>
+      <details><summary>패치를 지우고 싶어요.</summary><p>패치마다 들어 있는 제거·원상복구 도구를 실행하세요. 없는 경우 Steam에서 게임 우클릭 → 속성 → 설치된 파일 → "게임 파일 무결성 검사"를 실행하면 원래대로 돌아갑니다.</p></details>
+      <details><summary>방송·영상에 써도 되나요?</summary><p>자유롭게 사용하셔도 됩니다. 설명란에 출처만 남겨 주세요.</p></details>
+    </div>
+  </div>
+</main>
+</div>
+
+<script>
+renderChrome("home");
+
+const sorted = [...PATCHES].sort((a, b) => b.updated.localeCompare(a.updated));
+const latest = sorted.find(p => p.status !== "plan");
+const [y, m] = latest.updated.split("-");
+document.getElementById("eyebrow").textContent = `${y}년 ${+m}월 업데이트`;
+
+const n = s => PATCHES.filter(p => p.status === s).length;
+document.getElementById("stats").innerHTML = `
+  <div><b>${n("done")}</b><span>배포 중</span></div>
+  <div><b>${n("wip")}</b><span>부분 번역</span></div>
+  <div><b>${n("plan")}</b><span>준비 중</span></div>
+  <div><b>${shortDate(latest.updated)}</b><span>마지막 업데이트</span></div>`;
+
+document.getElementById("feature").innerHTML = `
+  <a ${artAttrs(latest)} href="patch.html?id=${latest.id}" aria-label="${esc(latest.title)}">${artText(latest)}</a>
+  <div class="txt">
+    <div><span class="badge">최신 릴리스</span></div>
+    <h2>${esc(latest.title)} 한글패치 ${esc(latest.version)}</h2>
+    <div class="orig">${esc(latest.original)}</div>
+    <p>${esc(latest.summary)}</p>
+    <div class="meta"><span>대상 <b>${esc(latest.gameVersion)}</b></span><span>플랫폼 <b>${esc(latest.platforms)}</b></span><span>용량 <b>${esc(latest.size)}</b></span></div>
+    <div class="act">
+      <a class="btn fill${latest.download ? "" : " disabled"}" href="${esc(latest.download)}">${svg("down")}다운로드</a>
+      <a class="btn" href="patch.html?id=${latest.id}">자세히 · 변경 내역</a>
+    </div>
+  </div>`;
+
+const rows = document.getElementById("rows"), q = document.getElementById("q");
+let filter = "all";
+function render() {
+  const kw = q.value.trim().toLowerCase();
+  const list = sorted.filter(p =>
+    (p.title + " " + p.original).toLowerCase().includes(kw) && (filter === "all" || p.status === filter));
+  document.getElementById("count").textContent = `${list.length}개`;
+  rows.innerHTML = list.map(p => `
+    <a class="item" href="patch.html?id=${p.id}">
+      <div class="game"><span ${artAttrs(p)}>${artText(p)}</span><div><b>${esc(p.title)}</b><small>${esc(p.original)} · ${esc(p.platforms)}</small></div></div>
+      <div>${statusTag(p)}${adultTag(p)}</div>
+      <div class="num">${esc(p.version)}</div>
+      <div class="date">${esc(p.size)}</div>
+      <div class="date">${dotDate(p.updated)}</div>
+      <div class="go">›</div>
+    </a>`).join("") || `<div class="empty">"${esc(q.value)}"에 맞는 패치가 없어요.</div>`;
+}
+q.oninput = render;
+document.getElementById("seg").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  document.querySelectorAll("#seg button").forEach(x => x.classList.toggle("on", x === b));
+  filter = b.dataset.s; render();
+};
+render();
+
+document.getElementById("news").innerHTML = NOTICES.slice(0, 4)
+  .map(n => `<li><time>${shortDate(n.date)}</time><span>${esc(n.title)}</span></li>`).join("");
+</script>
+</body>
+</html>

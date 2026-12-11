@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공지사항 — 우리말 패치 아카이브</title>
+<link rel="stylesheet" href="style.css">
+<script src="data.js"></script>
+<script src="common.js"></script>
+</head>
+<body>
+<div class="layout">
+<main>
+  <div class="crumb"><a href="index.html">홈</a><span>/</span>공지사항</div>
+  <h1>공지사항</h1>
+  <p class="lead">패치 업데이트, 모집, 운영 안내를 알려 드립니다.</p>
+  <div class="notice-list" id="list"></div>
+</main>
+</div>
+<script>
+renderChrome("notice");
+document.getElementById("list").innerHTML = NOTICES.map(n => `
+  <article>
+    <time>${dotDate(n.date)}</time>
+    <div>
+      <span class="badge tag-${esc(n.tag)}">${esc(n.tag)}</span>
+      <h2>${esc(n.title)}</h2>
+      <p>${esc(n.body)}</p>
+    </div>
+  </article>`).join("");
+</script>
+</body>
+</html>

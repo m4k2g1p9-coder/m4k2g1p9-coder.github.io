@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>설치 방법 — 우리말 패치 아카이브</title>
+<link rel="stylesheet" href="style.css">
+<script src="data.js"></script>
+<script src="common.js"></script>
+</head>
+<body>
+<div class="layout">
+<main>
+  <div class="guide">
+  <div class="crumb"><a href="index.html">홈</a><span>/</span>설치 방법</div>
+  <h1>한글패치 설치 방법</h1>
+  <p class="lead">대부분의 패치는 아래 순서대로 설치합니다. 게임마다 다른 점은 각 패치 페이지에 따로 적어 두었어요.</p>
+
+  <div class="prose">
+    <h3>설치 순서</h3>
+    <ol>
+      <li><b>게임 버전 확인</b> — 패치 페이지의 '지원 게임 버전'과 내 게임 버전이 같은지 확인하세요. 버전이 다르면 게임이 멈추거나 글자가 깨질 수 있어요.</li>
+      <li><b>설치 폴더 열기</b> — 아래 '설치 폴더 찾기'를 참고하세요.</li>
+      <li><b>설치하기</b> — 패치마다 방식이 달라요. 설치 프로그램(.exe)을 실행하거나, 압축을 푼 뒤 설치.bat / install.bat을 실행하거나, 폴더를 게임 폴더에 복사합니다. 정확한 방법은 각 패치 페이지의 '설치 방법'을 따르세요.</li>
+      <li><b>실행</b> — 게임 옵션의 언어 설정을 확인하세요. 패치에 따라 '영어'를 고른 상태에서 한글이 나오기도 해요.</li>
+    </ol>
+    <div class="callout tip"><b>팁</b>여기 있는 패치 대부분은 게임 파일을 담고 있지 않고, 설치할 때 내 PC의 게임 파일을 읽어 패치를 만들어요. 그래서 정품 게임이 원본 상태로 설치돼 있어야 합니다.</div>
+
+    <h3>설치 폴더 찾기</h3>
+    <div class="platforms">
+      <div><b>Steam</b><span>게임 우클릭 → 관리 → 로컬 파일 보기</span></div>
+      <div><b>Epic</b><span>게임의 ⋯ → 관리 → 설치 폴더 열기</span></div>
+      <div><b>GOG Galaxy</b><span>설정(톱니) → 설치 관리 → 폴더 표시</span></div>
+    </div>
+
+    <h3>패치 지우기</h3>
+    <p>Steam에서 게임 우클릭 → 속성 → 설치된 파일 → <b>게임 파일 무결성 검사</b>를 실행하면 원래 파일로 돌아갑니다. 백업해 둔 원본이 있다면 다시 덮어써도 됩니다.</p>
+
+    <h3>잘 안 될 때</h3>
+    <div class="trouble">
+      <div><b>글자가 □□로 나와요</b><span>폰트 파일이 빠졌을 수 있어요. 압축 파일 안의 모든 파일을 덮어썼는지 확인하세요.</span></div>
+      <div><b>게임이 실행되지 않아요</b><span>게임 버전이 패치와 맞지 않을 가능성이 커요. 무결성 검사로 원래대로 돌린 뒤 공지를 확인하세요.</span></div>
+      <div><b>백신이 파일을 막아요</b><span>패치 파일은 게임 데이터만 담고 있어요. 이 사이트에서 받은 파일인지 확인해 주세요.</span></div>
+    </div>
+    <div class="callout"><b>제보</b>그래도 해결되지 않으면 <a id="report" href="#" style="text-decoration:underline">오류 제보</a>로 알려 주세요. 게임 버전, 패치 버전, 화면 캡처를 함께 보내 주시면 빨리 고칠 수 있어요.</div>
+  </div>
+  </div>
+</main>
+</div>
+<script>renderChrome("guide"); document.getElementById("report").href = SITE.report;</script>
+</body>
+</html>

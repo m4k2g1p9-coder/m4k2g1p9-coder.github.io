@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>패치 상세 — 우리말 패치 아카이브</title>
+<link rel="stylesheet" href="style.css">
+<script src="data.js"></script>
+<script src="common.js"></script>
+</head>
+<body>
+<div class="layout">
+<main id="main"></main>
+</div>
+
+<script>
+const id = new URLSearchParams(location.search).get("id");
+const p = PATCHES.find(x => x.id === id);
+const main = document.getElementById("main");
+
+if (!p) {
+  main.innerHTML = `<div class="crumb"><a href="index.html">홈</a></div>
+    <h1>패치를 찾을 수 없어요</h1><p class="lead">주소가 바뀌었거나 삭제된 패치입니다.</p>
+    <div class="act"><a class="btn fill" href="index.html#list">전체 목록 보기</a></div>`;
+} else {
+  document.title = `${p.title} 한글패치${p.version !== "-" ? " " + p.version : ""} — ${SITE.name}`;
+  const canDownload = p.download && p.status !== "plan";
+  const hasProg = typeof p.progress === "number";
+  main.innerHTML = `
+    <div class="crumb"><a href="index.html">홈</a><span>/</span><a href="index.html#list">전체 패치</a><span>/</span>${esc(p.title)}</div>
+    <div class="detail">
+      <div class="d-head">
+        <div ${artAttrs(p, "hero-art")}>${artText(p)}</div>
+        ${statusTag(p)}${adultTag(p)}
+        <h1>${esc(p.title)} 한글패치</h1>
+        <div class="orig">${esc(p.original)}</div>
+      </div>
+
+        <div class="prose d-body">
+          <h3>소개</h3>
+          <p>${esc(p.description)}</p>
+
+          ${p.install.length ? `<h3>설치 방법</h3>
+            <ol>${p.install.map(s => `<li>${esc(s)}</li>`).join("")}</ol>` : ""}
+
+          ${p.caution ? `<div class="callout"><b>주의</b>${esc(p.caution)}</div>` : ""}
+
+          ${p.notes && p.notes.length ? `<h3>알아 둘 점</h3>
+            <ul>${p.notes.map(s => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
+
+          ${p.changelog.length ? `<h3>변경 내역</h3>
+            <div class="changelog">${p.changelog.map(c => `
+              <div class="ver"><b>${esc(c.v)}</b><time>${dotDate(c.date)}</time>
+              <ul>${c.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>`).join("")}</div>` : ""}
+
+          ${p.credits.length ? `<h3>만든 사람들</h3>
+            <div class="credits">${p.credits.map(([role, who]) => `<span><em>${esc(role)}</em>${esc(who)}</span>`).join("")}</div>` : ""}
+        </div>
+
+      <div class="side-card">
+        <div class="ver">${esc(p.version)}</div>
+        <div class="size">${canDownload ? `${esc(p.file)} · ${esc(p.size)}` : "아직 배포 전입니다"}</div>
+        <a class="btn fill block${canDownload ? "" : " disabled"}" href="${esc(p.download)}">${svg("down")}다운로드</a>
+        ${p.repo ? `<a class="btn block" href="${esc(p.repo)}">${svg("code")}GitHub 저장소</a>
+        <a class="btn block" href="${esc(p.repo)}/issues">오류 제보</a>` : `<a class="btn block" href="${esc(SITE.report)}">오류 제보</a>`}
+        ${hasProg ? `<div class="prog-label"><b>번역 진행률</b><span>${p.progress}%</span></div>${bar(p)}` : ""}
+        <div class="spec">
+          <div><span>대상 게임 버전</span><b>${esc(p.gameVersion)}</b></div>
+          <div><span>플랫폼</span><b>${esc(p.platforms)}</b></div>
+          <div><span>최근 업데이트</span><b>${dotDate(p.updated)}</b></div>
+        </div>
+      </div>
+    </div>`;
+}
+renderChrome("list");
+</script>
+</body>
+</html>
