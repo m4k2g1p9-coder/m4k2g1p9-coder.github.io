@@ -24,6 +24,41 @@ const SITE = {
 
 const PATCHES = [
   {
+    id: "high-on-life",
+    title: "하이 온 라이프",
+    original: "High on Life",
+    platforms: "Steam",
+    status: "done",
+    progress: null,
+    version: "v1.0",
+    gameVersion: "Steam판 (빌드 12527950)",
+    updated: "2026-12-11",
+    size: "10.0MB",
+    file: "High-on-Life-Korean-Patch-v1.0.zip",
+    download: "https://github.com/m4k2g1p9-coder/high-on-life-korean-patch/releases/download/v1.0/High-on-Life-Korean-Patch-v1.0.zip",
+    repo: "https://github.com/m4k2g1p9-coder/high-on-life-korean-patch",
+    color: ["#c8f07a", "#3b1a6b"],
+    cover: "img/high-on-life.jpg",
+    summary: "스토리 대사·메뉴 등 35,333개 문구와 게임 속 영상 86편의 대화 자막까지 한국어로 바꾸는 패치입니다. DLC High on Knife 포함.",
+    description: "Windows용 Steam판 High on Life 비공식 한글패치입니다. 게임 데이터는 들어 있지 않고, 설치기가 내 PC의 원본 pak에서 필요한 파일 837개를 꺼내 SHA-256을 확인한 뒤 차분을 적용해 패치 pak을 만듭니다. 본편과 DLC의 스토리 대사·메뉴·UI·아이템·선택지 35,333개를 번역하고 말투를 화자 관계에 맞춰 검수했습니다. 게임 속 TV·광고·영화 영상 86편에는 대화 자막 5,527줄을 게임 자체 자막으로 넣었습니다. 진행용 아이템 그림 속 글자 18종과 무전 화자 이름도 한글로 바꿨고, 게임 글꼴 52종에 Noto Sans KR 한글을 합쳤습니다.",
+    install: [
+      "게임을 완전히 종료하고 ZIP을 새 폴더에 모두 풉니다.",
+      "설치.bat을 실행합니다. Steam 라이브러리에서 게임 폴더를 찾고, 경로를 물으면 관리 → 로컬 파일 탐색으로 연 폴더 경로를 넣습니다.",
+      "게임 설정에서 언어를 English로 둡니다.",
+      "대사·영상 자막을 보려면 게임 설정에서 자막을 켭니다(게임 기본값은 꺼짐).",
+    ],
+    caution: "Python 3.8 이상이 필요합니다. 설치 중 메모리를 1GB 정도 쓰고, 만들어지는 패치 pak은 약 450MB입니다. Steam 업데이트로 대상 파일이 바뀌면 '게임 버전이 다름' 메시지와 함께 설치가 멈춥니다.",
+    notes: [
+      "제거: 제거.bat 실행 또는 Oregon\\Content\\Paks\\Oregon-WindowsNoEditor_KO_P.pak 파일 삭제.",
+      "벽 포스터·간판 등 배경 그림 속 글자와 극장 Demon Wind 영화 본편 대사(관객 해설은 번역)는 영어로 남습니다.",
+      "ZIP SHA-256: 56b86f55edbd78cc2151b5852a97f132a2ccd0d972957564cee9295569dc0563",
+    ],
+    credits: [],
+    changelog: [
+      { v: "v1.0", date: "2026-12-11", items: ["첫 배포: 대사·메뉴 등 35,333개 문구", "게임 속 영상 86편 대화 자막 5,527줄", "진행용 아이템 그림 글자 18종, 무전 화자 이름 한글화", "게임 글꼴 52종에 Noto Sans KR 한글 추가"] },
+    ],
+  },
+  {
     id: "ys-1-2",
     title: "이스 I·II",
     original: "Ys I & II Chronicles+",
@@ -552,6 +587,7 @@ const PATCHES = [
 ];
 
 const NOTICES = [
+  { date: "2026-12-11", tag: "업데이트", title: "하이 온 라이프 한글패치 v1.0 배포", body: "대사·메뉴 35,333개 문구와 게임 속 영상 86편의 대화 자막을 넣은 첫 배포판입니다. 자막은 게임 설정에서 켜 주세요." },
   { date: "2026-12-10", tag: "업데이트", title: "Chained Together 한글패치 v1.0 배포", body: "메뉴·대사·도움말 등 789개 문구와 한글 글꼴을 넣은 첫 배포판입니다." },
   { date: "2026-12-10", tag: "업데이트", title: "이스 I·II 한글패치 v1.3", body: "동영상 자막 한글화와 실행 파일 속 영문 1,911개 번역을 더했습니다." },
   { date: "2026-12-09", tag: "업데이트", title: "이스 시리즈 한글패치 공개 (Origin · Celceta · Felghana · VI · SEVEN)", body: "이스 Origin v1.0, Celceta v1.1, Felghana v1.4를 배포합니다. 이스 VI v0.9.2와 SEVEN v1.0은 시험판입니다." },
