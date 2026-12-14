@@ -30,33 +30,35 @@ const PATCHES = [
     platforms: "Steam",
     status: "done",
     progress: null,
-    version: "04",
+    version: "v0.50",
     gameVersion: "Steam판",
     updated: "2026-12-14",
     size: "113MB",
-    file: "hackGU-KO-beta04.zip",
-    download: "https://github.com/m4k2g1p9-coder/hack-gu-korean-patch/releases/download/beta04/hackGU-KO-beta04.zip",
+    file: "hackGU-KO-v0.50.zip",
+    download: "https://github.com/m4k2g1p9-coder/hack-gu-korean-patch/releases/download/v0.50/hackGU-KO-v0.50.zip",
     repo: "https://github.com/m4k2g1p9-coder/hack-gu-korean-patch",
     color: ["#7ad0f0", "#1a2a4b"],
     cover: "img/hack-gu.jpg?v=2",
     summary: "Vol.1~4의 UI 14,244개와 스토리·대화·자막 47,643개, 한글 이미지 181장을 한국어로 바꾸는 패치입니다.",
     description: ".hack//G.U. Last Recode PC판 비공식 한글패치입니다. UI 14,244개와 스토리·대화·자막 47,643개를 한국어로 바꾸고, 루비 표기를 한국어 문장에 녹였습니다. 메일·대사 속 에리어 워드는 카오스 게이트 선택 목록과 맞췄습니다. 한글 이미지 181장과 글꼴 4개를 넣었고, 일본어·영어 설정의 공용 텍스트와 터미널 디스크 자막에 모두 적용됩니다.",
     install: [
-      "이전 판(02·03)을 설치했다면 먼저 그 폴더의 Restore.cmd로 원복합니다.",
+      "이전 판 02·03(v0.20·v0.30)을 설치했다면 먼저 그 폴더의 Restore.cmd로 원복합니다. 04(v0.40)를 설치했다면 다시 설치할 필요가 없습니다.",
       "게임을 종료하고 ZIP 전체를 별도 폴더에 풉니다. 게임 드라이브에 7GB 이상 여유 공간을 권장합니다.",
-      "Install.cmd를 실행합니다. 게임 폴더를 못 찾으면 cpk 폴더가 있는 hackGU 폴더 경로를 묻습니다.",
+      "Install.cmd를 실행하면 설치 창이 열립니다. 찾은 게임 폴더를 확인하거나 [찾아보기...]로 cpk 폴더가 있는 hackGU 폴더를 고른 뒤 [설치]를 누릅니다.",
       "게임 표시 언어는 일본어를 권장합니다.",
     ],
     caution: "게임에서의 표시, 자막 동기화, 줄 잘림, 이미지·글꼴 캐시 동작은 아직 확인하지 못했습니다. 버전이나 해시가 맞지 않으면 설치와 원복이 모두 중단됩니다.",
     notes: [
-      "제거: 같은 폴더의 Restore.cmd 실행(원본 CPK는 게임 폴더의 _hackGU_KO_backup_04에 보관).",
+      "제거: 같은 폴더의 Restore.cmd를 실행해 [원상복구]를 누릅니다(원본 CPK는 게임 폴더의 _hackGU_KO_backup_04에 보관).",
+      "설치 창은 레지스트리를 읽거나 쓰지 않습니다.",
       "원래 그림에 그려진 글씨 일부와 영상에 새겨진 문구는 외국어로 보일 수 있습니다.",
-      "ZIP SHA-256: 77cc8c6a143e97a39efc36c46e3644b3419b526e5c612821efabe32e1b5610ea",
+      "ZIP SHA-256: 45d4ebe41b2a4952fd425a00b75e0a21fbd382b43b18379a20773fdb9b184eb2",
     ],
     credits: [],
     changelog: [
-      { v: "04", date: "2026-12-13", items: ["렌게키 → 연격, Vol.1 부제 재탄생, Vol.2 부제 「너를 생각하는 목소리」로 통일", "타이틀 화면 부제에 [ ] 표시"] },
-      { v: "03", date: "2026-12-13", items: ["메일·대사 속 에리어 워드 104곳을 카오스 게이트 목록 표기로 통일"] },
+      { v: "v0.50", date: "2026-12-14", items: ["F 드라이브가 없는 PC에서 설치가 중단되던 문제 수정", "게임 폴더를 확인하고 고를 수 있는 설치 창 추가", "번역 내용은 v0.40과 같음(v0.40 설치자는 다시 설치하지 않아도 됨)"] },
+      { v: "v0.40", date: "2026-12-13", items: ["렌게키 → 연격, Vol.1 부제 재탄생, Vol.2 부제 「너를 생각하는 목소리」로 통일", "타이틀 화면 부제에 [ ] 표시"] },
+      { v: "v0.30", date: "2026-12-13", items: ["메일·대사 속 에리어 워드 104곳을 카오스 게이트 목록 표기로 통일"] },
     ],
   },
   {
@@ -66,7 +68,7 @@ const PATCHES = [
     platforms: "Steam",
     status: "done",
     progress: null,
-    version: "v1.0",
+    version: "v1.00",
     gameVersion: "Steam판 (Windows 빌드 304)",
     updated: "2026-12-14",
     size: "6.2MB",
@@ -90,7 +92,7 @@ const PATCHES = [
     ],
     credits: [],
     changelog: [
-      { v: "v1.0", date: "2026-12-14", items: ["첫 배포: 대화·이벤트 8,935개, 메뉴·UI 2,529개", "그림 속 글자 216개 한글화", "일본어 슬롯 글꼴 5종에 Noto Sans KR 한글 추가"] },
+      { v: "v1.00", date: "2026-12-14", items: ["첫 배포: 대화·이벤트 8,935개, 메뉴·UI 2,529개", "그림 속 글자 216개 한글화", "일본어 슬롯 글꼴 5종에 Noto Sans KR 한글 추가"] },
     ],
   },
   {
@@ -100,7 +102,7 @@ const PATCHES = [
     platforms: "Steam",
     status: "done",
     progress: null,
-    version: "v1.0",
+    version: "v1.00",
     gameVersion: "Steam판 (2019-07 빌드)",
     updated: "2026-12-14",
     size: "37.9MB",
@@ -125,7 +127,7 @@ const PATCHES = [
     ],
     credits: [],
     changelog: [
-      { v: "v1.0", date: "2026-12-14", items: ["첫 배포: 스토리·메일 12,334개, 메뉴·UI 1,965개", "실행 파일 화면 문자열 534건", "글자 이미지 412장 한글화, 글꼴 2종에 한글 추가"] },
+      { v: "v1.00", date: "2026-12-14", items: ["첫 배포: 스토리·메일 12,334개, 메뉴·UI 1,965개", "실행 파일 화면 문자열 534건", "글자 이미지 412장 한글화, 글꼴 2종에 한글 추가"] },
     ],
   },
   {
@@ -135,7 +137,7 @@ const PATCHES = [
     platforms: "Steam",
     status: "done",
     progress: null,
-    version: "v1.0",
+    version: "v1.00",
     gameVersion: "Steam판",
     updated: "2026-12-14",
     size: "2.9MB",
@@ -159,7 +161,7 @@ const PATCHES = [
     ],
     credits: [],
     changelog: [
-      { v: "v1.0", date: "2026-12-14", items: ["첫 배포: 스토리 대사 13,696개와 메뉴·UI", "END NIGHT 버튼 '밤 종료' 한글화", "Noto Sans KR·Noto Serif KR 한글 글꼴 추가"] },
+      { v: "v1.00", date: "2026-12-14", items: ["첫 배포: 스토리 대사 13,696개와 메뉴·UI", "END NIGHT 버튼 '밤 종료' 한글화", "Noto Sans KR·Noto Serif KR 한글 글꼴 추가"] },
     ],
   },
   {
@@ -169,7 +171,7 @@ const PATCHES = [
     platforms: "Steam",
     status: "done",
     progress: null,
-    version: "v1.0",
+    version: "v1.00",
     gameVersion: "Steam판",
     updated: "2026-12-14",
     size: "3.1MB",
@@ -193,7 +195,7 @@ const PATCHES = [
     ],
     credits: [],
     changelog: [
-      { v: "v1.0", date: "2026-12-14", items: ["첫 배포: 스토리 대사 5,830개와 메뉴·UI", "END NIGHT 버튼 '밤 종료' 한글화", "Noto Sans KR·Noto Serif KR 한글 글꼴 추가"] },
+      { v: "v1.00", date: "2026-12-14", items: ["첫 배포: 스토리 대사 5,830개와 메뉴·UI", "END NIGHT 버튼 '밤 종료' 한글화", "Noto Sans KR·Noto Serif KR 한글 글꼴 추가"] },
     ],
   },
   {
@@ -203,7 +205,7 @@ const PATCHES = [
     platforms: "Steam",
     status: "done",
     progress: null,
-    version: "v1.0",
+    version: "v1.00",
     gameVersion: "Steam판 (빌드 12527950)",
     updated: "2026-12-11",
     size: "10.0MB",
@@ -228,7 +230,7 @@ const PATCHES = [
     ],
     credits: [],
     changelog: [
-      { v: "v1.0", date: "2026-12-11", items: ["첫 배포: 대사·메뉴 등 35,333개 문구", "게임 속 영상 86편 대화 자막 5,527줄", "진행용 아이템 그림 글자 18종, 무전 화자 이름 한글화", "게임 글꼴 52종에 Noto Sans KR 한글 추가"] },
+      { v: "v1.00", date: "2026-12-11", items: ["첫 배포: 대사·메뉴 등 35,333개 문구", "게임 속 영상 86편 대화 자막 5,527줄", "진행용 아이템 그림 글자 18종, 무전 화자 이름 한글화", "게임 글꼴 52종에 Noto Sans KR 한글 추가"] },
     ],
   },
   {
@@ -238,7 +240,7 @@ const PATCHES = [
     platforms: "Steam",
     status: "done",
     progress: null,
-    version: "v1.3",
+    version: "v1.30",
     gameVersion: "Steam 영문판",
     updated: "2026-12-10",
     size: "8.3MB",
@@ -248,7 +250,7 @@ const PATCHES = [
     color: ["#f3dfa2", "#6b4a12"],
     cover: "img/ys-1-2.jpg",
     summary: "Ys I·II 대사와 실행 파일 속 영문 1,911개를 한글로 바꾸고, 오프닝 등 동영상 자막까지 한글화한 패치입니다.",
-    description: "Steam판 Ys I & II Chronicles+ 영문판 비공식 한글패치입니다. 게임 파일은 들어 있지 않고, 설치할 때 내 PC의 게임 파일에 번역과 한글 글꼴을 덧입힙니다. v1.3에서는 장비·아이템·지명·설명·메뉴 등 실행 파일 속에 영어로 남아 있던 1,911개 문구를 번역했고, Ys I 오프닝·로다 나무, Ys II 오프닝·릴리아 장면의 동영상 자막도 한글로 바꿨습니다.",
+    description: "Steam판 Ys I & II Chronicles+ 영문판 비공식 한글패치입니다. 게임 파일은 들어 있지 않고, 설치할 때 내 PC의 게임 파일에 번역과 한글 글꼴을 덧입힙니다. v1.30에서는 장비·아이템·지명·설명·메뉴 등 실행 파일 속에 영어로 남아 있던 1,911개 문구를 번역했고, Ys I 오프닝·로다 나무, Ys II 오프닝·릴리아 장면의 동영상 자막도 한글로 바꿨습니다.",
     install: [
       "게임과 런처를 종료하고 ZIP을 새 폴더에 모두 풉니다.",
       "설치 .bat 파일을 실행합니다. 게임 폴더는 Steam 라이브러리에서 자동으로 찾고, 못 찾으면 폴더 선택 창이 뜹니다.",
@@ -258,12 +260,12 @@ const PATCHES = [
     caution: "동영상 자막 한글화에는 무료 프로그램 ffmpeg가 필요합니다(PATH에 있거나 tools 폴더에 ffmpeg.exe, 또는 winget install Gyan.FFmpeg). 없어도 게임 텍스트는 한글로 설치되고 동영상만 영문으로 남습니다.",
     notes: [
       "릴리아 장면은 배경이 움직여 영문 자리를 깨끗이 지울 수 없어 한글 자막 뒤에 반투명 띠를 깔았습니다.",
-      "v1.0~v1.2가 설치돼 있어도 그대로 설치하면 v1.3으로 갱신됩니다.",
+      "v1.00~v1.20이 설치돼 있어도 그대로 설치하면 v1.30으로 갱신됩니다.",
       "글꼴은 SIL Open Font License 1.1 글꼴(나눔고딕, Noto Sans/Serif KR)을 씁니다. 라이선스 문서는 ZIP의 licenses 폴더에 있습니다.",
     ],
     credits: [],
     changelog: [
-      { v: "v1.3", date: "2026-12-10", items: ["동영상 4편 한글 자막(설치 시 내 PC의 원본으로 생성)", "실행 파일 속 영문 1,911개 번역", "이전 버전 위에 그대로 덮어 설치 가능"] },
+      { v: "v1.30", date: "2026-12-10", items: ["동영상 4편 한글 자막(설치 시 내 PC의 원본으로 생성)", "실행 파일 속 영문 1,911개 번역", "이전 버전 위에 그대로 덮어 설치 가능"] },
     ],
   },
   {
@@ -273,7 +275,7 @@ const PATCHES = [
     platforms: "Steam",
     status: "done",
     progress: null,
-    version: "v1.4",
+    version: "v1.40",
     gameVersion: "Steam판",
     updated: "2026-12-09",
     size: "80.2MB",
@@ -282,14 +284,14 @@ const PATCHES = [
     repo: "https://github.com/m4k2g1p9-coder/ys-felghana-korean-patch",
     color: ["#c8b6e8", "#3a2466"],
     cover: "img/ys-felghana.jpg",
-    summary: "대사와 메뉴, 오프닝 영상 자막을 한국어로 바꾸는 패치입니다. v1.4에서 「아돌」 이름 깨짐을 고쳤습니다.",
+    summary: "대사와 메뉴, 오프닝 영상 자막을 한국어로 바꾸는 패치입니다. v1.40에서 「아돌」 이름 깨짐을 고쳤습니다.",
     description: "Steam판 Ys: The Oath in Felghana 비공식 한글패치입니다. 게임 파일은 들어 있지 않고, 설치할 때 내 PC의 게임 파일에 번역과 한글 글꼴을 덧입힙니다. 오프닝 영상(opening.avi)에도 한국어 자막을 넣었습니다.",
     install: [
       "게임과 런처를 종료하고 ZIP을 새 폴더에 모두 풉니다.",
       "설치 .bat 파일을 실행합니다. 게임 폴더는 Steam 라이브러리에서 자동으로 찾고, 못 찾으면 폴더 선택 창이 뜹니다.",
       "원본 파일은 게임 폴더의 KoreanPatch_Backup에 백업됩니다. 제거는 제거 .bat 또는 Steam '게임 파일 무결성 확인'으로 합니다.",
     ],
-    caution: "v1.0이 설치돼 있으면 v1.0의 제거를 먼저 실행하세요. v1.1~v1.3은 그대로 덮어 설치하면 됩니다.",
+    caution: "v1.00이 설치돼 있으면 v1.00의 제거를 먼저 실행하세요. v1.10~v1.30은 그대로 덮어 설치하면 됩니다.",
     notes: [
       "도전과제 이름은 Steam 도전과제 ID로도 쓰여서 원문을 유지합니다.",
       "설치할 때 ysf_win.ini의 어긋난 PlayerName 줄은 백업(.bak) 후 지웁니다.",
@@ -297,7 +299,7 @@ const PATCHES = [
     ],
     credits: [],
     changelog: [
-      { v: "v1.4", date: "2026-12-09", items: ["대사와 이름 표시에서 「아돌」이 깨지던 문제 수정", "도감의 「아드노레」를 「아돌」로 수정", "v1.3 위에 덮어 설치할 때 실패하던 문제 수정"] },
+      { v: "v1.40", date: "2026-12-09", items: ["대사와 이름 표시에서 「아돌」이 깨지던 문제 수정", "도감의 「아드노레」를 「아돌」로 수정", "v1.30 위에 덮어 설치할 때 실패하던 문제 수정"] },
     ],
   },
   {
@@ -307,7 +309,7 @@ const PATCHES = [
     platforms: "Steam",
     status: "done",
     progress: null,
-    version: "v1.0",
+    version: "v1.00",
     gameVersion: "Steam판",
     updated: "2026-12-09",
     size: "266MB",
@@ -331,7 +333,7 @@ const PATCHES = [
     ],
     credits: [],
     changelog: [
-      { v: "v1.0", date: "2026-12-09", items: ["첫 배포: 대사·메뉴·그림 글자·프롤로그 자막 한국어화", "대사 말투 검수 183건 반영"] },
+      { v: "v1.00", date: "2026-12-09", items: ["첫 배포: 대사·메뉴·그림 글자·프롤로그 자막 한국어화", "대사 말투 검수 183건 반영"] },
     ],
   },
   {
@@ -341,7 +343,7 @@ const PATCHES = [
     platforms: "Steam",
     status: "done",
     progress: null,
-    version: "v1.1",
+    version: "v1.10",
     gameVersion: "Steam판",
     updated: "2026-12-09",
     size: "15.5MB",
@@ -350,7 +352,7 @@ const PATCHES = [
     repo: "https://github.com/m4k2g1p9-coder/ys-celceta-korean-patch",
     color: ["#d8e6c4", "#3d5a24"],
     cover: "img/ys-celceta.jpg",
-    summary: "대사와 메뉴, 프롤로그 내레이션을 한국어로 바꾸는 패치입니다. v1.1에서 실행 오류를 고치고 화자 이름과 말투를 다듬었습니다.",
+    summary: "대사와 메뉴, 프롤로그 내레이션을 한국어로 바꾸는 패치입니다. v1.10에서 실행 오류를 고치고 화자 이름과 말투를 다듬었습니다.",
     description: "Steam판 Ys: Memories of Celceta 비공식 한글패치입니다. 게임 파일은 들어 있지 않고, 설치할 때 내 PC의 게임 파일에 번역과 한글 글꼴을 덧입힙니다. 실행 파일은 고치지 않습니다(Steam DRM 보호).",
     install: [
       "게임과 런처를 종료하고 ZIP을 새 폴더에 모두 풉니다.",
@@ -360,12 +362,12 @@ const PATCHES = [
     ],
     caution: "",
     notes: [
-      "v1.0이 설치돼 있어도 그대로 덮어 설치할 수 있습니다.",
+      "v1.00이 설치돼 있어도 그대로 덮어 설치할 수 있습니다.",
       "글꼴은 SIL Open Font License 1.1 글꼴(나눔고딕, Noto Sans/Serif KR)을 씁니다. 라이선스 문서는 ZIP의 licenses 폴더에 있습니다.",
     ],
     credits: [],
     changelog: [
-      { v: "v1.1", date: "2026-12-09", items: ["v1.0의 실행 오류(Application load error 3:0000065432) 수정", "일본어로 남아 있던 화자 이름 45종(287곳) 한글화, 고유명사·지명 표기 통일", "대사 말투 검수, 칸을 넘치던 문장 줄임"] },
+      { v: "v1.10", date: "2026-12-09", items: ["v1.00의 실행 오류(Application load error 3:0000065432) 수정", "일본어로 남아 있던 화자 이름 45종(287곳) 한글화, 고유명사·지명 표기 통일", "대사 말투 검수, 칸을 넘치던 문장 줄임"] },
     ],
   },
   {
@@ -375,7 +377,7 @@ const PATCHES = [
     platforms: "Steam",
     status: "done",
     progress: null,
-    version: "v0.9.2",
+    version: "v0.92",
     gameVersion: "Steam판",
     updated: "2026-12-09",
     size: "10.4MB",
@@ -391,7 +393,7 @@ const PATCHES = [
       "설치 .bat 파일을 실행합니다. 게임 폴더는 Steam 라이브러리에서 자동으로 찾고, 못 찾으면 폴더 선택 창이 뜹니다.",
       "원본 파일은 게임 폴더의 KoreanPatch_Backup에 백업됩니다. 제거는 제거 .bat 또는 Steam '게임 파일 무결성 확인'으로 합니다.",
     ],
-    caution: "보스 이름표·지도 지명 등 새로 고친 그림 글자는 실제 게임에서 충분히 확인하지 못했습니다. v0.9 또는 v0.9.1이 설치돼 있으면 그 버전의 제거를 먼저 실행하세요.",
+    caution: "보스 이름표·지도 지명 등 새로 고친 그림 글자는 실제 게임에서 충분히 확인하지 못했습니다. v0.90 또는 v0.91이 설치돼 있으면 그 버전의 제거를 먼저 실행하세요.",
     notes: [
       "장비·불러오기·상점·Steam 리더보드 화면은 한 글자 1바이트 글꼴이라 영어로 표시합니다.",
       "설치할 때 ys6_win.ini의 어긋난 PlayerName 줄은 백업(.bak) 후 지웁니다.",
@@ -399,7 +401,7 @@ const PATCHES = [
     ],
     credits: [],
     changelog: [
-      { v: "v0.9.2", date: "2026-12-09", items: ["장비·불러오기·상점·리더보드에서 한글이 *로 깨지던 문제 수정(영어로 표시)", "주인공 이름 깨짐 수정, 도감 「아드노레」→「아돌」"] },
+      { v: "v0.92", date: "2026-12-09", items: ["장비·불러오기·상점·리더보드에서 한글이 *로 깨지던 문제 수정(영어로 표시)", "주인공 이름 깨짐 수정, 도감 「아드노레」→「아돌」"] },
     ],
   },
   {
@@ -409,7 +411,7 @@ const PATCHES = [
     platforms: "Steam",
     status: "done",
     progress: null,
-    version: "v1.0",
+    version: "v1.00",
     gameVersion: "Steam 빌드 2135016",
     updated: "2026-12-09",
     size: "10.7MB",
@@ -433,7 +435,7 @@ const PATCHES = [
     ],
     credits: [],
     changelog: [
-      { v: "v1.0", date: "2026-12-09", items: ["첫 배포: 대사·화자 이름 13,669개, 그림 글자 78장", "대사 말투 검수 253건 반영"] },
+      { v: "v1.00", date: "2026-12-09", items: ["첫 배포: 대사·화자 이름 13,669개, 그림 글자 78장", "대사 말투 검수 253건 반영"] },
     ],
   },
   {
@@ -443,7 +445,7 @@ const PATCHES = [
     platforms: "Steam",
     status: "done",
     progress: null,
-    version: "v1.0",
+    version: "v1.00",
     gameVersion: "Steam판",
     updated: "2026-12-10",
     size: "3.3MB",
@@ -467,7 +469,7 @@ const PATCHES = [
     ],
     credits: [],
     changelog: [
-      { v: "v1.0", date: "2026-12-10", items: ["첫 배포: 기본 문구 466개 + 추가 문구 323개", "게임 글꼴 5종에 Noto Sans KR 한글 추가"] },
+      { v: "v1.00", date: "2026-12-10", items: ["첫 배포: 기본 문구 466개 + 추가 문구 323개", "게임 글꼴 5종에 Noto Sans KR 한글 추가"] },
     ],
   },
   {
@@ -477,7 +479,7 @@ const PATCHES = [
     platforms: "Steam",
     status: "done",
     progress: null,
-    version: "v5",
+    version: "v5.00",
     gameVersion: "Steam판",
     updated: "2026-12-06",
     size: "1.3MB",
@@ -495,10 +497,10 @@ const PATCHES = [
       "되돌리려면 같은 프로그램의 '제거' 버튼을 누르면 원본으로 복원됩니다.",
     ],
     caution: "로고, 지도·삽화 문서, 갤러리, 엔딩 크레딧, 동영상 속 글자 등은 원문으로 남아 있습니다. 이 Steam판에는 일본어 음성이 없어 영어 음성만 나옵니다.",
-    notes: ["레지스트리를 건드리지 않습니다.", "바꾸는 파일은 게임 폴더의 KoreanPatch_Backup\\에 백업됩니다.", "v1~v4가 설치돼 있으면 그대로 v5로 업그레이드됩니다."],
+    notes: ["레지스트리를 건드리지 않습니다.", "바꾸는 파일은 게임 폴더의 KoreanPatch_Backup\\에 백업됩니다.", "v1.00~v4.00이 설치돼 있으면 그대로 v5.00으로 업그레이드됩니다."],
     credits: [],
     changelog: [
-      { v: "v5", date: "2026-12-06", items: ["게임 메시지 전체 한국어 번역, 일부 메뉴 그림 글자 한글화", "XInput 게임패드 지원: 오프닝 건너뛰기·시작 화면에서 Start 동작", "레지스트리 사용 안 함, 원본 백업 후 제거 시 그대로 복원", "v1~v4에서 바로 업그레이드"] },
+      { v: "v5.00", date: "2026-12-06", items: ["게임 메시지 전체 한국어 번역, 일부 메뉴 그림 글자 한글화", "XInput 게임패드 지원: 오프닝 건너뛰기·시작 화면에서 Start 동작", "레지스트리 사용 안 함, 원본 백업 후 제거 시 그대로 복원", "v1.00~v4.00에서 바로 업그레이드"] },
     ],
   },
   {
@@ -508,7 +510,7 @@ const PATCHES = [
     platforms: "Steam (일본어판)",
     status: "done",
     progress: null,
-    version: "v1.0.0",
+    version: "v1.00",
     gameVersion: "Steam 일본어판 빌드 23189532",
     updated: "2026-12-06",
     size: "938KB",
@@ -529,7 +531,7 @@ const PATCHES = [
     notes: ["새 게임의 이름 입력은 가나 자판입니다. 한 번 저장한 뒤 세이브 이름 한글화.cmd를 실행하면 기본 이름이 류·니나·크레이 등으로 바뀝니다.", "Steam 플레이타임은 평소처럼 기록됩니다.", "ZIP SHA-256: 75064bfa160e9dd8106014f50ae1de30e03b94e306526dd7b6a1371e924c1008"],
     credits: [],
     changelog: [
-      { v: "v1.0.0", date: "2026-12-06", items: ["한글 타이틀 「변하지 않는 것」 새로 적용", "Steam 라이브러리 자동 검색 추가", "이전 버전에서 바뀐 파일만 갱신하는 업데이트 지원"] },
+      { v: "v1.00", date: "2026-12-06", items: ["한글 타이틀 「변하지 않는 것」 새로 적용", "Steam 라이브러리 자동 검색 추가", "이전 버전에서 바뀐 파일만 갱신하는 업데이트 지원"] },
     ],
   },
   {
@@ -539,7 +541,7 @@ const PATCHES = [
     platforms: "Steam · GOG",
     status: "done",
     progress: null,
-    version: "2026.11.21",
+    version: "v1.00",
     gameVersion: "Steam·GOG 64비트판",
     updated: "2026-12-03",
     size: "390MB",
@@ -560,7 +562,7 @@ const PATCHES = [
     notes: ["배속 단축키를 누를 때마다 3배속 → 2배속 → 해제 순서로 바뀝니다.", "GOG판에도 부스트 메뉴(경험치·AP·길 3배)를 추가했습니다.", "ZIP SHA-256: 12d086f91b1f4f11f59861b01577086d3116e490eefa5d99cae0f62390d9fe9e"],
     credits: [],
     changelog: [
-      { v: "2026.11.21", date: "2026-12-03", items: ["Steam·GOG 통합 설치기", "대사·튜토리얼 교정, 대사 창 여백과 상점 정렬 조정", "설정 화면 글꼴을 고운돋움으로 통일, 배속 단축키 개선"] },
+      { v: "v1.00", date: "2026-12-03", items: ["Steam·GOG 통합 설치기", "대사·튜토리얼 교정, 대사 창 여백과 상점 정렬 조정", "설정 화면 글꼴을 고운돋움으로 통일, 배속 단축키 개선"] },
     ],
   },
   {
@@ -570,7 +572,7 @@ const PATCHES = [
     platforms: "Windows",
     status: "wip",
     progress: null,
-    version: "v11",
+    version: "v11.00",
     gameVersion: "ETERNAL V1.2 (Octo 366)",
     updated: "2026-12-03",
     size: "6.9MB",
@@ -591,7 +593,7 @@ const PATCHES = [
     notes: ["TAP TO START 뒤 검은 화면이 계속되면 게임·서버를 켠 채 Diagnose.bat을 실행해 진단 ZIP을 만드세요.", "캐시 갱신 뒤 영어로 돌아오면 Install.bat을 다시 실행하면 됩니다.", "설치 기록은 FF7EC_KO_Patch\\patch2.log에 남습니다."],
     credits: [],
     changelog: [
-      { v: "v11", date: "2026-12-03", items: ["메뉴·스토리 대사·동영상 자막 한국어 적용", "검은 화면 대응 서버와 진단 도구 포함"] },
+      { v: "v11.00", date: "2026-12-03", items: ["메뉴·스토리 대사·동영상 자막 한국어 적용", "검은 화면 대응 서버와 진단 도구 포함"] },
     ],
   },
   {
@@ -602,7 +604,7 @@ const PATCHES = [
     adult: true,
     status: "done",
     progress: null,
-    version: "0.5.2-r2",
+    version: "v1.10",
     gameVersion: "0.5.2",
     updated: "2026-12-04",
     size: "39.3MB",
@@ -623,7 +625,7 @@ const PATCHES = [
     notes: ["설치 후 game/haht_ko/typography.rpy 파일이 있으면 올바른 위치입니다.", "ZIP SHA-256: 6dab3288968eba434c68672069bd51be8f5261350d6c50e7674fe259526a256f", "포함된 글꼴은 SIL Open Font License 1.1로 배포됩니다."],
     credits: [],
     changelog: [
-      { v: "0.5.2-r2", date: "2026-12-04", items: ["이름과 호칭에 붙는 조사, 부모·교수에게 하는 대사와 문자 표현 등 363개 문구 다듬기", "여러 줄 대사의 행간 넓힘, 제목과 수업 노트에 손글씨체 적용"] },
+      { v: "v1.10", date: "2026-12-04", items: ["이름과 호칭에 붙는 조사, 부모·교수에게 하는 대사와 문자 표현 등 363개 문구 다듬기", "여러 줄 대사의 행간 넓힘, 제목과 수업 노트에 손글씨체 적용"] },
     ],
   },
   {
@@ -633,7 +635,7 @@ const PATCHES = [
     platforms: "Steam",
     status: "done",
     progress: null,
-    version: "2026.12.03",
+    version: "v1.00",
     gameVersion: "빌드 20915020",
     updated: "2026-12-03",
     size: "11.6MB",
@@ -654,7 +656,7 @@ const PATCHES = [
     notes: ["임시 파일 약 400MB, 게임 파일 증가분 약 700MB의 여유 공간이 필요합니다.", "제거: 복원.bat 실행 또는 Steam '게임 파일 무결성 확인'.", "기술명·직무명 등 일부 게임 데이터, 약관 문서, 이미지 속 글자, 음성은 번역하지 않습니다."],
     credits: [],
     changelog: [
-      { v: "2026.12.03", date: "2026-12-03", items: ["문자열 96,992개 / 94,957개, Noto Sans KR 기반 한글 글꼴 4종", "ㄱ으로 시작하는 글자 획이 잘려 보이던 문제 수정"] },
+      { v: "v1.00", date: "2026-12-03", items: ["문자열 96,992개 / 94,957개, Noto Sans KR 기반 한글 글꼴 4종", "ㄱ으로 시작하는 글자 획이 잘려 보이던 문제 수정"] },
     ],
   },
   {
@@ -664,7 +666,7 @@ const PATCHES = [
     platforms: "Steam",
     status: "done",
     progress: null,
-    version: "v1.0",
+    version: "v1.00",
     gameVersion: "Steam판",
     updated: "2026-12-03",
     size: "3.6MB",
@@ -685,7 +687,7 @@ const PATCHES = [
     notes: ["게임에 없는 한글 글자는 PC에 설치된 맑은 고딕으로 그려서 폰트에 추가합니다.", "게임이 업데이트되면 다시 설치해야 할 수 있습니다.", "패치 설치 상태에서 영어로 실행하면 일부 음성 자막이 빠질 수 있습니다(제거하면 원래대로)."],
     credits: [],
     changelog: [
-      { v: "v1.0", date: "2026-12-03", items: ["첫 배포"] },
+      { v: "v1.00", date: "2026-12-03", items: ["첫 배포"] },
     ],
   },
   {
@@ -695,7 +697,7 @@ const PATCHES = [
     platforms: "Steam",
     status: "done",
     progress: null,
-    version: "v1.0",
+    version: "v1.00",
     gameVersion: "Steam판 (언어: English)",
     updated: "2026-12-07",
     size: "2.5MB",
@@ -722,7 +724,7 @@ const PATCHES = [
     ],
     credits: [],
     changelog: [
-      { v: "v1.0", date: "2026-12-07", items: ["첫 배포(빌드 4): 영어 문장 12,903개 한국어화, 글꼴 5종에 한글 1,159자", "설치 전 SHA-256 확인, 실패 시 자동 되돌림, 원본 백업과 복원·상태 확인 스크립트"] },
+      { v: "v1.00", date: "2026-12-07", items: ["첫 배포(빌드 4): 영어 문장 12,903개 한국어화, 글꼴 5종에 한글 1,159자", "설치 전 SHA-256 확인, 실패 시 자동 되돌림, 원본 백업과 복원·상태 확인 스크립트"] },
     ],
   },
   {
@@ -732,7 +734,7 @@ const PATCHES = [
     platforms: "Android (APK)",
     status: "wip",
     progress: null,
-    version: "Ver.02",
+    version: "v2.00",
     gameVersion: "APK v208",
     updated: "2026-11-13",
     size: "64.7MB",
@@ -752,25 +754,26 @@ const PATCHES = [
     notes: ["서명 키는 %LOCALAPPDATA%\\FFBE-KO-Patch\\key에 만들어집니다. 지우지 않으면 다음 버전을 데이터 유지한 채 업데이트할 수 있습니다. 키 파일은 남에게 주지 마세요.", "시즌1(1부) 대사, 이벤트 전투·일본판 메모리 배너 그림은 원문 그대로입니다."],
     credits: [],
     changelog: [
-      { v: "Ver.02", date: "2026-11-13", items: ["원본 APK에 덧씌우는 배포판"] },
+      { v: "v2.00", date: "2026-11-13", items: ["원본 APK에 덧씌우는 배포판"] },
     ],
   },
 ];
 
 const NOTICES = [
-  { date: "2026-12-14", tag: "업데이트", title: "캐서린 클래식 · 크라잉 선즈 · VtM 뉴욕 2부작 한글패치 배포", body: "캐서린 클래식 v1.0, 크라잉 선즈 v1.0, 뱀파이어: 더 마스커레이드 코테리 오브 뉴욕·섀도우 오브 뉴욕 v1.0을 배포합니다. 게임 데이터 없이 내 PC의 원본에 차분을 적용하는 설치기를 씁니다." },
-  { date: "2026-12-14", tag: "업데이트", title: ".hack//G.U. 라스트 리코드 한글패치 04 공개", body: "UI·스토리·자막 6만여 개 문구를 한국어로 바꿨습니다. 게임 화면에서 확인하지 못한 부분이 있으니 깨진 화면은 Issues로 알려 주세요." },
-  { date: "2026-12-11", tag: "업데이트", title: "하이 온 라이프 한글패치 v1.0 배포", body: "대사·메뉴 35,333개 문구와 게임 속 영상 86편의 대화 자막을 넣은 첫 배포판입니다. 자막은 게임 설정에서 켜 주세요." },
-  { date: "2026-12-10", tag: "업데이트", title: "Chained Together 한글패치 v1.0 배포", body: "메뉴·대사·도움말 등 789개 문구와 한글 글꼴을 넣은 첫 배포판입니다." },
-  { date: "2026-12-10", tag: "업데이트", title: "이스 I·II 한글패치 v1.3", body: "동영상 자막 한글화와 실행 파일 속 영문 1,911개 번역을 더했습니다." },
-  { date: "2026-12-09", tag: "업데이트", title: "이스 시리즈 한글패치 공개 (Origin · Celceta · Felghana · VI · SEVEN)", body: "이스 Origin v1.0, Celceta v1.1, Felghana v1.4를 배포합니다. 이스 VI v0.9.2와 SEVEN v1.0도 함께 공개합니다." },
-  { date: "2026-12-07", tag: "업데이트", title: "얼티밋 마블 VS. 캡콤 3 한국어 패치 v1.0 배포", body: "영어 문장 12,903개와 한글 글꼴을 넣은 첫 배포판입니다. 아직 확인하지 못한 화면이 있으니 깨진 화면은 Issues로 알려 주세요." },
-  { date: "2026-12-06", tag: "업데이트", title: "브레스 오브 파이어 IV 한글패치 v1.0.0 배포", body: "한글 타이틀 「변하지 않는 것」을 넣은 첫 정식판입니다. 이전 버전 사용자는 기존 패치 업데이트.cmd로 바뀐 파일만 갱신할 수 있어요." },
-  { date: "2026-12-06", tag: "업데이트", title: "귀무자 3 한글패치 v5 배포", body: "XInput 게임패드 지원을 넣었고, 이전 버전(v1~v4)에서 바로 업그레이드할 수 있습니다." },
-  { date: "2026-12-04", tag: "업데이트", title: "Having a HARD Time 한글 패치 0.5.2-r2 배포 (19+)", body: "조사·호칭 등 363개 문구를 다듬고 행간과 손글씨체를 손봤습니다." },
-  { date: "2026-12-03", tag: "업데이트", title: "파이널 판타지 VII 한글 패치 2026.11.21 통합판", body: "Steam판·GOG판을 설치기 하나로 지원합니다." },
-  { date: "2026-12-03", tag: "업데이트", title: "파이널 판타지 VII 에버 크라이시스 한글 패치 v11", body: "메뉴·스토리 대사·동영상 자막을 한국어로 표시합니다." },
+  { date: "2026-12-14", tag: "업데이트", title: ".hack//G.U. 라스트 리코드 한글패치 v0.50 배포", body: "F 드라이브가 없는 PC에서 설치가 중단되던 문제를 고쳤고, 게임 폴더를 확인하고 고를 수 있는 설치 창을 넣었습니다. 번역 내용은 v0.40과 같아서 v0.40을 설치했다면 다시 설치하지 않아도 됩니다." },
+  { date: "2026-12-14", tag: "업데이트", title: "캐서린 클래식 · 크라잉 선즈 · VtM 뉴욕 2부작 한글패치 배포", body: "캐서린 클래식 v1.00, 크라잉 선즈 v1.00, 뱀파이어: 더 마스커레이드 코테리 오브 뉴욕·섀도우 오브 뉴욕 v1.00을 배포합니다. 게임 데이터 없이 내 PC의 원본에 차분을 적용하는 설치기를 씁니다." },
+  { date: "2026-12-14", tag: "업데이트", title: ".hack//G.U. 라스트 리코드 한글패치 v0.40 공개", body: "UI·스토리·자막 6만여 개 문구를 한국어로 바꿨습니다. 게임 화면에서 확인하지 못한 부분이 있으니 깨진 화면은 Issues로 알려 주세요." },
+  { date: "2026-12-11", tag: "업데이트", title: "하이 온 라이프 한글패치 v1.00 배포", body: "대사·메뉴 35,333개 문구와 게임 속 영상 86편의 대화 자막을 넣은 첫 배포판입니다. 자막은 게임 설정에서 켜 주세요." },
+  { date: "2026-12-10", tag: "업데이트", title: "Chained Together 한글패치 v1.00 배포", body: "메뉴·대사·도움말 등 789개 문구와 한글 글꼴을 넣은 첫 배포판입니다." },
+  { date: "2026-12-10", tag: "업데이트", title: "이스 I·II 한글패치 v1.30", body: "동영상 자막 한글화와 실행 파일 속 영문 1,911개 번역을 더했습니다." },
+  { date: "2026-12-09", tag: "업데이트", title: "이스 시리즈 한글패치 공개 (Origin · Celceta · Felghana · VI · SEVEN)", body: "이스 Origin v1.00, Celceta v1.10, Felghana v1.40을 배포합니다. 이스 VI v0.92와 SEVEN v1.00도 함께 공개합니다." },
+  { date: "2026-12-07", tag: "업데이트", title: "얼티밋 마블 VS. 캡콤 3 한국어 패치 v1.00 배포", body: "영어 문장 12,903개와 한글 글꼴을 넣은 첫 배포판입니다. 아직 확인하지 못한 화면이 있으니 깨진 화면은 Issues로 알려 주세요." },
+  { date: "2026-12-06", tag: "업데이트", title: "브레스 오브 파이어 IV 한글패치 v1.00 배포", body: "한글 타이틀 「변하지 않는 것」을 넣은 첫 정식판입니다. 이전 버전 사용자는 기존 패치 업데이트.cmd로 바뀐 파일만 갱신할 수 있어요." },
+  { date: "2026-12-06", tag: "업데이트", title: "귀무자 3 한글패치 v5.00 배포", body: "XInput 게임패드 지원을 넣었고, 이전 버전(v1.00~v4.00)에서 바로 업그레이드할 수 있습니다." },
+  { date: "2026-12-04", tag: "업데이트", title: "Having a HARD Time 한글 패치 v1.10 배포 (19+)", body: "조사·호칭 등 363개 문구를 다듬고 행간과 손글씨체를 손봤습니다." },
+  { date: "2026-12-03", tag: "업데이트", title: "파이널 판타지 VII 한글 패치 v1.00 통합판", body: "Steam판·GOG판을 설치기 하나로 지원합니다." },
+  { date: "2026-12-03", tag: "업데이트", title: "파이널 판타지 VII 에버 크라이시스 한글 패치 v11.00", body: "메뉴·스토리 대사·동영상 자막을 한국어로 표시합니다." },
   { date: "2026-12-03", tag: "업데이트", title: "WWE 2K25 한글패치 배포 (빌드 20915020)", body: "ㄱ으로 시작하는 글자 획이 잘려 보이던 문제를 고친 버전입니다." },
-  { date: "2026-12-03", tag: "업데이트", title: "세인츠 로우 IV: 리일렉티드 한국어 패치 v1.0 배포", body: "메뉴·UI·대사 자막을 한국어로 바꿉니다." },
-  { date: "2026-11-13", tag: "업데이트", title: "FFBE 메모리얼 한글 패치 Ver.02 배포", body: "원본 APK v208에 덧씌우는 차분 패치입니다." },
+  { date: "2026-12-03", tag: "업데이트", title: "세인츠 로우 IV: 리일렉티드 한국어 패치 v1.00 배포", body: "메뉴·UI·대사 자막을 한국어로 바꿉니다." },
+  { date: "2026-11-13", tag: "업데이트", title: "FFBE 메모리얼 한글 패치 v2.00 배포", body: "원본 APK v208에 덧씌우는 차분 패치입니다." },
 ];
