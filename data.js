@@ -131,7 +131,7 @@ const PATCHES = [
   },
   {
     id: "vtm-coteries",
-    title: "뱀파이어: 더 마스커레이드 - 코테리 오브 뉴욕",
+    title: "VtM: 코테리 오브 뉴욕",
     original: "Vampire: The Masquerade - Coteries of New York",
     platforms: "Steam",
     status: "done",
@@ -165,7 +165,7 @@ const PATCHES = [
   },
   {
     id: "vtm-shadows",
-    title: "뱀파이어: 더 마스커레이드 - 섀도우 오브 뉴욕",
+    title: "VtM: 섀도우 오브 뉴욕",
     original: "Vampire: The Masquerade - Shadows of New York",
     platforms: "Steam",
     status: "done",

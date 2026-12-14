@@ -132,6 +132,7 @@ h1{font-family:var(--display);font-size:40px;letter-spacing:-.035em;font-weight:
 .item:hover{background:var(--raise)}
 .item:hover .go{color:var(--key);transform:translateX(3px)}
 .game{display:flex;gap:14px;align-items:center;min-width:0}
+.game>div{min-width:0}
 .game .art{width:44px;height:44px;border-radius:10px;font-size:19px;flex:none}
 .game b{display:block;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .game small{display:block;color:var(--faint);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
