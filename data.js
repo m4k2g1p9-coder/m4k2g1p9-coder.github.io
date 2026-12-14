@@ -38,7 +38,7 @@ const PATCHES = [
     download: "https://github.com/m4k2g1p9-coder/hack-gu-korean-patch/releases/download/beta04/hackGU-KO-beta04.zip",
     repo: "https://github.com/m4k2g1p9-coder/hack-gu-korean-patch",
     color: ["#7ad0f0", "#1a2a4b"],
-    cover: "img/hack-gu.jpg",
+    cover: "img/hack-gu.jpg?v=2",
     summary: "Vol.1~4의 UI 14,244개와 스토리·대화·자막 47,643개, 한글 이미지 181장을 넣은 테스트판입니다.",
     description: ".hack//G.U. Last Recode PC판 비공식 한글패치 테스트판입니다. UI 14,244개와 스토리·대화·자막 47,643개를 한국어로 바꾸고, 루비 표기를 한국어 문장에 녹였습니다. 메일·대사 속 에리어 워드는 카오스 게이트 선택 목록과 맞췄습니다. 한글 이미지 181장과 글꼴 4개를 넣었고, 일본어·영어 설정의 공용 텍스트와 터미널 디스크 자막에 모두 적용됩니다.",
     beta: true,
@@ -109,7 +109,7 @@ const PATCHES = [
     download: "https://github.com/m4k2g1p9-coder/catherine-classic-korean-patch/releases/download/v1.0/Catherine-Classic-Korean-Patch-v1.0.zip",
     repo: "https://github.com/m4k2g1p9-coder/catherine-classic-korean-patch",
     color: ["#f06a8a", "#2a0f1e"],
-    cover: "img/catherine-classic.jpg",
+    cover: "img/catherine-classic.jpg?v=2",
     summary: "스토리·메일 12,334개, 메뉴 1,965개, 글자 이미지 412장까지 한국어로 바꾸는 패치입니다.",
     description: "Steam판 Catherine Classic 비공식 한글패치입니다. 스토리 대사·메일·층계참 대화 등 12,334개 문구와 메뉴·UI 1,965개, 실행 파일 속 화면 문자열 534건을 한국어로 바꿉니다. 글자가 들어간 이미지 412장(DDS·SP2)을 한글로 다시 그렸고, 게임 글꼴 2종에 Noto Sans KR 한글을 합쳤습니다.",
     install: [
