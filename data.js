@@ -41,7 +41,6 @@ const PATCHES = [
     cover: "img/hack-gu.jpg?v=2",
     summary: "Vol.1~4의 UI 14,244개와 스토리·대화·자막 47,643개, 한글 이미지 181장을 넣은 테스트판입니다.",
     description: ".hack//G.U. Last Recode PC판 비공식 한글패치 테스트판입니다. UI 14,244개와 스토리·대화·자막 47,643개를 한국어로 바꾸고, 루비 표기를 한국어 문장에 녹였습니다. 메일·대사 속 에리어 워드는 카오스 게이트 선택 목록과 맞췄습니다. 한글 이미지 181장과 글꼴 4개를 넣었고, 일본어·영어 설정의 공용 텍스트와 터미널 디스크 자막에 모두 적용됩니다.",
-    beta: true,
     install: [
       "이전 테스트판(02·03)을 설치했다면 먼저 그 폴더의 Restore.cmd로 원복합니다.",
       "게임을 종료하고 ZIP 전체를 별도 폴더에 풉니다. 게임 드라이브에 7GB 이상 여유 공간을 권장합니다.",
@@ -374,7 +373,6 @@ const PATCHES = [
     title: "이스 VI",
     original: "Ys VI: The Ark of Napishtim",
     platforms: "Steam",
-    beta: true,
     status: "done",
     progress: null,
     version: "v0.9.2",
@@ -409,7 +407,6 @@ const PATCHES = [
     title: "이스 SEVEN",
     original: "Ys SEVEN",
     platforms: "Steam",
-    beta: true,
     status: "done",
     progress: null,
     version: "v1.0",
