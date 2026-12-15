@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>패치 상세 — 우리말 패치 아카이브</title>
-<link rel="stylesheet" href="style.css?v=20261214g">
-<script src="data.js?v=20261214i"></script>
-<script src="common.js?v=20261214g"></script>
+<link rel="stylesheet" href="style.css?v=20261215b">
+<script src="data.js?v=20261215b"></script>
+<script src="firebase-config.js?v=20261215b"></script>
+<script src="common.js?v=20261215b"></script>
 </head>
 <body>
 <div class="layout">
@@ -55,6 +56,10 @@ if (!p) {
 
           ${p.credits.length ? `<h3>만든 사람들</h3>
             <div class="credits">${p.credits.map(([role, who]) => `<span><em>${esc(role)}</em>${esc(who)}</span>`).join("")}</div>` : ""}
+
+          <h3 id="talk">소감·오류 제보</h3>
+          <p>로그인 없이 닉네임만 적고 남길 수 있어요.</p>
+          <div id="board"></div>
         </div>
 
       <div class="side-card">
@@ -62,7 +67,7 @@ if (!p) {
         <div class="size">${canDownload ? `${esc(p.file)} · ${esc(p.size)}` : "아직 배포 전입니다"}</div>
         <a class="btn fill block${canDownload ? "" : " disabled"}" href="${esc(p.download)}">${svg("down")}다운로드</a>
         ${p.repo ? `<a class="btn block" href="${esc(p.repo)}">${svg("code")}GitHub 저장소</a>
-        <a class="btn block" href="${esc(p.repo)}/issues">오류 제보</a>` : `<a class="btn block" href="${esc(SITE.report)}">오류 제보</a>`}
+        <a class="btn block" href="#talk">소감·오류 제보</a>` : `<a class="btn block" href="#talk">소감·오류 제보</a>`}
         ${hasProg ? `<div class="prog-label"><b>번역 진행률</b><span>${p.progress}%</span></div>${bar(p)}` : ""}
         <div class="spec">
           <div><span>대상 게임 버전</span><b>${esc(p.gameVersion)}</b></div>
@@ -73,6 +78,16 @@ if (!p) {
     </div>`;
 }
 renderChrome("list");
+</script>
+<script type="module">
+import { mountBoard } from "./talk.js?v=20261215b";
+const el = document.getElementById("board");
+if (el) {
+  const go = () => { if (location.hash === "#talk") document.getElementById("talk").scrollIntoView(); };
+  go();
+  await mountBoard(el, { thread: new URLSearchParams(location.search).get("id"), kinds: ["review", "bug"] });
+  go();
+}
 </script>
 </body>
 </html>

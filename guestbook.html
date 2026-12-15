@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>방명록 — 우리말 패치 아카이브</title>
+<link rel="stylesheet" href="style.css?v=20261215b">
+<script src="data.js?v=20261215b"></script>
+<script src="common.js?v=20261215b"></script>
+<script src="firebase-config.js?v=20261215b"></script>
+</head>
+<body>
+<div class="layout">
+<main>
+  <div class="crumb"><a href="index.html">홈</a><span>/</span>방명록</div>
+  <h1>방명록</h1>
+  <p class="lead">로그인 없이 닉네임만 적고 남길 수 있어요. 특정 패치의 소감이나 오류는 그 패치 페이지 아래에 남겨 주시면 더 빨리 확인합니다.</p>
+  <div id="board"></div>
+</main>
+</div>
+<script>renderChrome("chat");</script>
+<script type="module">
+import { mountBoard } from "./talk.js?v=20261215b";
+mountBoard(document.getElementById("board"), { thread: "guestbook", kinds: ["guest"] });
+</script>
+</body>
+</html>

@@ -60,7 +60,7 @@ function renderChrome(active) {
       ${link("index.html#faq", "faq", "자주 묻는 질문")}
       <h6>커뮤니티</h6>
       <a href="${esc(SITE.github)}">${svg("code")}GitHub</a>
-      <a href="${esc(SITE.report)}">${svg("bug")}오류 제보</a>
+      ${link("guestbook.html", "chat", "방명록")}
     </nav>
     <div class="side-foot">
       <div class="side-note">패치는 무료이며 정품 게임에서만 사용해 주세요. 재배포 시 출처를 밝혀 주세요.</div>

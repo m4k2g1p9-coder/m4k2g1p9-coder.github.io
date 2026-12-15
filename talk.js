@@ -1,0 +1,201 @@
+/* 방명록·소감·오류 제보 (Firebase Firestore)
+   글 위치: threads/{스레드}/posts/{글}. 스레드는 'guestbook' 또는 패치 id.
+   글쓰기는 익명 로그인 + limits/{uid} 문서로 30초에 한 번만 허용됩니다(보안 규칙). */
+const V = "13.5.1";
+const SDK = `https://www.gstatic.com/firebasejs/${V}/`;
+const PAGE = 20;
+const WAIT_SEC = 30;
+const KIND = { guest: "방명록", review: "소감", bug: "오류 제보" };
+
+let fb = null;
+async function boot() {
+  if (fb) return fb;
+  if (!window.FIREBASE_CONFIG) return null;
+  const [app, fs, auth] = await Promise.all([
+    import(SDK + "firebase-app.js"),
+    import(SDK + "firebase-firestore.js"),
+    import(SDK + "firebase-auth.js"),
+  ]);
+  const a = app.initializeApp(window.FIREBASE_CONFIG);
+  if (window.RECAPTCHA_SITE_KEY) {
+    const ac = await import(SDK + "firebase-app-check.js");
+    ac.initializeAppCheck(a, { provider: new ac.ReCaptchaV3Provider(window.RECAPTCHA_SITE_KEY), isTokenAutoRefreshEnabled: true });
+  }
+  const au = auth.getAuth(a);
+  await au.authStateReady();
+  fb = { fs, auth, db: fs.getFirestore(a), au };
+  return fb;
+}
+
+const isAdmin = () => !!(fb && fb.au.currentUser && !fb.au.currentUser.isAnonymous &&
+  (window.ADMIN_UIDS || []).includes(fb.au.currentUser.uid));
+
+function fmt(ts) {
+  if (!ts) return "방금";
+  const d = ts.toDate();
+  const p = n => String(n).padStart(2, "0");
+  return `${d.getFullYear()}.${p(d.getMonth() + 1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+/* 글 한 개 */
+function postEl(doc, thread, extra) {
+  const d = doc.data();
+  const el = document.createElement("article");
+  el.className = "post";
+  const head = document.createElement("div");
+  head.className = "post-head";
+  const name = document.createElement("b");
+  name.textContent = d.name;
+  const kind = document.createElement("span");
+  kind.className = "kind k-" + (KIND[d.kind] ? d.kind : "guest");
+  kind.textContent = KIND[d.kind] || "";
+  const time = document.createElement("time");
+  time.textContent = fmt(d.createdAt);
+  head.append(name, kind);
+  if (extra) {
+    const where = document.createElement("a");
+    where.className = "where";
+    where.href = extra.href;
+    where.textContent = extra.label;
+    head.append(where);
+  }
+  head.append(time);
+  if (isAdmin()) {
+    const del = document.createElement("button");
+    del.type = "button";
+    del.className = "del";
+    del.textContent = "삭제";
+    del.onclick = async () => {
+      if (!confirm("이 글을 삭제할까요? 되돌릴 수 없습니다.")) return;
+      try { await fb.fs.deleteDoc(doc.ref); el.remove(); }
+      catch (e) { alert("삭제하지 못했습니다: " + (e.code || e.message)); }
+    };
+    head.append(del);
+  }
+  const body = document.createElement("p");
+  body.textContent = d.body;
+  el.append(head, body);
+  return el;
+}
+
+/* 게시판: 글쓰기 폼 + 목록 */
+export async function mountBoard(root, { thread, kinds }) {
+  root.classList.add("board");
+  root.innerHTML = `<div class="board-msg">불러오는 중…</div>`;
+  let f;
+  try { f = await boot(); } catch (e) { f = null; }
+  if (!f) {
+    root.innerHTML = `<div class="board-msg">${window.FIREBASE_CONFIG ? "글을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요." : "방명록을 준비하고 있습니다."}</div>`;
+    return;
+  }
+
+  const savedName = (() => { try { return localStorage.getItem("talk-name") || ""; } catch (e) { return ""; } })();
+  root.innerHTML = `
+    <form class="talk-form" autocomplete="off">
+      <div class="row">
+        <input name="name" maxlength="20" placeholder="닉네임" required>
+        ${kinds.length > 1 ? `<div class="seg">${kinds.map((k, i) =>
+          `<label><input type="radio" name="kind" value="${k}"${i ? "" : " checked"}><span>${KIND[k]}</span></label>`).join("")}</div>`
+          : `<input type="hidden" name="kind" value="${kinds[0]}">`}
+      </div>
+      <textarea name="body" maxlength="1000" rows="4" required></textarea>
+      <input name="website" class="hp" tabindex="-1" aria-hidden="true">
+      <div class="row foot"><small class="count">0 / 1000</small><span class="note"></span><button class="btn fill" type="submit">남기기</button></div>
+    </form>
+    <div class="posts"></div>
+    <button class="btn block more" type="button" hidden>더 보기</button>`;
+
+  const form = root.querySelector("form");
+  const list = root.querySelector(".posts");
+  const more = root.querySelector(".more");
+  const note = root.querySelector(".note");
+  const ta = form.body;
+  form.name.value = savedName;
+  const ph = { guest: "자유롭게 남겨 주세요.", review: "써 보신 소감을 남겨 주세요.", bug: "어느 장면에서 어떤 문제가 있었는지 적어 주세요. 게임 버전과 패치 버전을 함께 적어 주시면 빨리 고칠 수 있어요." };
+  const setPh = () => { ta.placeholder = ph[form.kind.value] || ph.guest; };
+  form.addEventListener("change", setPh); setPh();
+  ta.addEventListener("input", () => root.querySelector(".count").textContent = `${ta.value.length} / 1000`);
+
+  const { fs, db, au, auth } = f;
+  const col = fs.collection(db, "threads", thread, "posts");
+  let last = null;
+  async function load(reset) {
+    const q = last && !reset
+      ? fs.query(col, fs.orderBy("createdAt", "desc"), fs.startAfter(last), fs.limit(PAGE))
+      : fs.query(col, fs.orderBy("createdAt", "desc"), fs.limit(PAGE));
+    const snap = await fs.getDocs(q);
+    if (reset) list.innerHTML = "";
+    snap.docs.forEach(d => list.append(postEl(d, thread)));
+    last = snap.docs[snap.docs.length - 1] || last;
+    more.hidden = snap.docs.length < PAGE;
+    if (reset && !snap.docs.length) list.innerHTML = `<div class="board-msg">아직 글이 없습니다. 첫 글을 남겨 주세요.</div>`;
+  }
+  more.onclick = () => load(false).catch(() => { note.textContent = "더 불러오지 못했습니다."; });
+  try { await load(true); } catch (e) { list.innerHTML = `<div class="board-msg">글을 불러오지 못했습니다.</div>`; }
+
+  form.onsubmit = async ev => {
+    ev.preventDefault();
+    if (form.website.value) return;
+    const name = form.name.value.trim(), body = ta.value.trim(), kind = form.kind.value;
+    if (!name || body.length < 2) { note.textContent = "닉네임과 내용을 적어 주세요."; return; }
+    let lastAt = 0;
+    try { lastAt = +localStorage.getItem("talk-last") || 0; } catch (e) {}
+    const left = Math.ceil((lastAt + WAIT_SEC * 1000 - Date.now()) / 1000);
+    if (left > 0) { note.textContent = `${left}초 뒤에 다시 남길 수 있어요.`; return; }
+    const btn = form.querySelector("button");
+    btn.disabled = true; note.textContent = "올리는 중…";
+    try {
+      if (!au.currentUser) await auth.signInAnonymously(au);
+      const uid = au.currentUser.uid;
+      const batch = fs.writeBatch(db);
+      batch.set(fs.doc(db, "limits", uid), { last: fs.serverTimestamp() });
+      batch.set(fs.doc(col), { kind, name, body, createdAt: fs.serverTimestamp(), uid });
+      await batch.commit();
+      try { localStorage.setItem("talk-name", name); localStorage.setItem("talk-last", String(Date.now())); } catch (e) {}
+      ta.value = ""; root.querySelector(".count").textContent = "0 / 1000";
+      note.textContent = "남겼습니다. 고맙습니다!";
+      await load(true);
+    } catch (e) {
+      note.textContent = e.code === "permission-denied"
+        ? `방금 글을 남기셨어요. ${WAIT_SEC}초 뒤에 다시 남겨 주세요.`
+        : "올리지 못했습니다. 잠시 뒤 다시 시도해 주세요.";
+    } finally { btn.disabled = false; }
+  };
+}
+
+/* 관리 페이지 */
+export async function mountAdmin(root) {
+  root.innerHTML = `<div class="board-msg">불러오는 중…</div>`;
+  const f = await boot().catch(() => null);
+  if (!f) { root.innerHTML = `<div class="board-msg">firebase-config.js에 설정값이 아직 없습니다.</div>`; return; }
+  const { fs, db, au, auth } = f;
+  const user = au.currentUser && !au.currentUser.isAnonymous ? au.currentUser : null;
+  if (!user) {
+    root.innerHTML = `<p class="lead">관리자 구글 계정으로 로그인하세요.</p><div class="act"><button class="btn fill" type="button">구글로 로그인</button></div><p class="board-msg err"></p>`;
+    root.querySelector("button").onclick = async () => {
+      try { await auth.signInWithPopup(au, new auth.GoogleAuthProvider()); location.reload(); }
+      catch (e) { root.querySelector(".err").textContent = "로그인하지 못했습니다: " + (e.code || e.message); }
+    };
+    return;
+  }
+  const admin = isAdmin();
+  root.innerHTML = `
+    <div class="callout${admin ? " tip" : ""}"><b>${admin ? "관리자" : "관리자 아님"}</b>
+      로그인: ${user.email ? "구글 계정" : ""} · 내 UID <code class="uid"></code>
+      ${admin ? "" : "<br>이 UID를 firebase-config.js의 ADMIN_UIDS와 보안 규칙의 관리자 목록에 넣으면 삭제할 수 있습니다."}</div>
+    <div class="act"><button class="btn out" type="button">로그아웃</button></div>
+    <h3>최근 글</h3><div class="posts"></div>`;
+  root.querySelector(".uid").textContent = user.uid;
+  root.querySelector(".out").onclick = async () => { await auth.signOut(au); location.reload(); };
+  const list = root.querySelector(".posts");
+  const threads = [{ id: "guestbook", label: "방명록", href: "guestbook.html" }]
+    .concat(PATCHES.map(p => ({ id: p.id, label: p.title, href: `patch.html?id=${p.id}#talk` })));
+  const all = [];
+  await Promise.all(threads.map(async t => {
+    const snap = await fs.getDocs(fs.query(fs.collection(db, "threads", t.id, "posts"), fs.orderBy("createdAt", "desc"), fs.limit(30)));
+    snap.docs.forEach(d => all.push({ d, t }));
+  }));
+  all.sort((a, b) => (b.d.data().createdAt?.toMillis() || 0) - (a.d.data().createdAt?.toMillis() || 0));
+  list.innerHTML = all.length ? "" : `<div class="board-msg">아직 글이 없습니다.</div>`;
+  all.slice(0, 200).forEach(({ d, t }) => list.append(postEl(d, t.id, { href: t.href, label: t.label })));
+}
