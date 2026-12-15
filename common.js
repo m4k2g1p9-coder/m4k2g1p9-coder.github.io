@@ -60,6 +60,7 @@ function renderChrome(active) {
       ${link("index.html#faq", "faq", "자주 묻는 질문")}
       <h6>커뮤니티</h6>
       <a href="${esc(SITE.github)}">${svg("code")}GitHub</a>
+      ${link("report.html", "bug", "오류 제보")}
       ${link("guestbook.html", "chat", "방명록")}
     </nav>
     <div class="side-foot">

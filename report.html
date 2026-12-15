@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오류 제보 — 우리말 패치 아카이브</title>
+<link rel="stylesheet" href="style.css?v=20261215d">
+<script src="data.js?v=20261215d"></script>
+<script src="common.js?v=20261215d"></script>
+</head>
+<body>
+<div class="layout">
+<main>
+  <div class="crumb"><a href="index.html">홈</a><span>/</span>오류 제보</div>
+  <h1>오류 제보</h1>
+  <p class="lead">오류가 난 게임을 고르면 그 패치 페이지의 제보 상자로 바로 이동합니다. 로그인 없이 닉네임만 적고 남길 수 있어요.</p>
+  <div class="callout">
+    <b>이렇게 적어 주시면 빨리 고칠 수 있어요</b>
+    <ul class="report-tips">
+      <li>어디서 생겼는지 (챕터, 장소, 메뉴 이름 등)</li>
+      <li>어떤 문제인지 (깨진 글자, 영어로 남은 문장, 어색한 번역, 게임이 멈춤 등)</li>
+      <li>패치 버전과 게임 판(Steam 등)</li>
+    </ul>
+  </div>
+  <div class="report-list" id="reportList"></div>
+  <p class="report-etc">패치와 상관없는 이야기나 사이트 관련 의견은 <a href="guestbook.html">방명록</a>에 남겨 주세요.</p>
+</main>
+</div>
+<script>
+renderChrome("bug");
+const list = PATCHES.filter(p => p.status !== "plan");
+document.getElementById("reportList").innerHTML = list.map(p => `
+  <a class="game" href="patch.html?id=${encodeURIComponent(p.id)}#bug">
+    <span ${artAttrs(p)}>${artText(p)}</span>
+    <div><b>${esc(p.title)}</b><small>${esc(p.original)} · ${esc(p.version)}</small></div>
+  </a>`).join("");
+</script>
+</body>
+</html>

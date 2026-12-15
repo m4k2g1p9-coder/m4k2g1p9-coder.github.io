@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>패치 상세 — 우리말 패치 아카이브</title>
-<link rel="stylesheet" href="style.css?v=20261215c">
-<script src="data.js?v=20261215c"></script>
-<script src="firebase-config.js?v=20261215c"></script>
-<script src="common.js?v=20261215c"></script>
+<link rel="stylesheet" href="style.css?v=20261215d">
+<script src="data.js?v=20261215d"></script>
+<script src="firebase-config.js?v=20261215d"></script>
+<script src="common.js?v=20261215d"></script>
 </head>
 <body>
 <div class="layout">
@@ -57,7 +57,7 @@ if (!p) {
           ${p.credits.length ? `<h3>만든 사람들</h3>
             <div class="credits">${p.credits.map(([role, who]) => `<span><em>${esc(role)}</em>${esc(who)}</span>`).join("")}</div>` : ""}
 
-          <h3 id="talk">소감·오류 제보</h3>
+          <h3 id="talk"><span id="bug"></span>소감·오류 제보</h3>
           <p>로그인 없이 닉네임만 적고 남길 수 있어요.</p>
           <div id="board"></div>
         </div>
@@ -80,12 +80,15 @@ if (!p) {
 renderChrome("list");
 </script>
 <script type="module">
-import { mountBoard } from "./talk.js?v=20261215c";
+import { mountBoard } from "./talk.js?v=20261215d";
 const el = document.getElementById("board");
 if (el) {
-  const go = () => { if (location.hash === "#talk") document.getElementById("talk").scrollIntoView(); };
+  const want = location.hash === "#talk" || location.hash === "#bug";
+  const go = () => { if (want) document.getElementById("talk").scrollIntoView({ behavior: "instant" }); };
   go();
   await mountBoard(el, { thread: new URLSearchParams(location.search).get("id"), kinds: ["review", "bug"] });
+  const bug = location.hash === "#bug" && el.querySelector('input[type=radio][value="bug"]');
+  if (bug) { bug.checked = true; bug.form?.dispatchEvent(new Event("change")); }
   go();
 }
 </script>
