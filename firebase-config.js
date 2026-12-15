@@ -17,4 +17,4 @@ window.FIREBASE_CONFIG = {
   appId: "1:30522560474:web:5b288ac90b9a2b1ecdfae3",
 };
 window.RECAPTCHA_SITE_KEY = "";
-window.ADMIN_UIDS = [];
+window.ADMIN_UIDS = ["pFgXNhvyi2fgpHTA4LuubBd5FY62", "JuTuwUUk5bOASyu4JZKbJSOckIk2"];
