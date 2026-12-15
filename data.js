@@ -585,12 +585,12 @@ const PATCHES = [
     platforms: "Windows",
     status: "wip",
     progress: null,
-    version: "v11.10",
+    version: "v11.20",
     gameVersion: "ETERNAL V1.2 (Octo 366)",
-    updated: "2026-12-14",
+    updated: "2026-12-15",
     size: "6.8MB",
-    file: "FF7EC_ETERNAL_V1.2_KO_patch_v11.10.zip",
-    download: "https://github.com/m4k2g1p9-coder/FF7EC_ETERNAL_V1.2_KO_patch_v11/releases/download/v11.10/FF7EC_ETERNAL_V1.2_KO_patch_v11.10.zip",
+    file: "FF7EC_ETERNAL_V1.2_KO_patch_v11.20.zip",
+    download: "https://github.com/m4k2g1p9-coder/FF7EC_ETERNAL_V1.2_KO_patch_v11/releases/download/v11.20/FF7EC_ETERNAL_V1.2_KO_patch_v11.20.zip",
     repo: "https://github.com/m4k2g1p9-coder/FF7EC_ETERNAL_V1.2_KO_patch_v11",
     color: ["#d6c9f0", "#3c2a6b"],
     cover: "img/ff7ec.jpg",
@@ -603,9 +603,10 @@ const PATCHES = [
       "바탕화면의 FINAL FANTASY VII EVER CRISIS ETERNAL 바로가기로 실행합니다.",
     ],
     caution: "배너 이미지 속 글자와 서버가 보내는 일부 문구는 원문으로 나옵니다. 되돌리려면 게임과 서버를 닫고 Restore.bat을 실행하세요.",
-    notes: ["TAP TO START 뒤 검은 화면이 계속되면 게임·서버를 켠 채 Diagnose.bat을 실행해 진단 ZIP을 만드세요.", "캐시 갱신 뒤 영어로 돌아오면 Install.bat을 다시 실행하면 됩니다.", "설치 기록은 FF7EC_KO_Patch\\patch2.log에 남습니다."],
+    notes: ["TAP TO START 뒤 검은 화면이 계속되면 게임·서버를 켠 채 Diagnose.bat을 실행해 진단 ZIP을 만드세요.", "캐시 갱신 뒤나 NeverCrisis 새 버전을 덮어쓴 뒤 영어로 돌아오면 Install.bat을 다시 실행하면 됩니다.", "설치 기록은 FF7EC_KO_Patch\\patch2.log에 남습니다."],
     credits: [],
     changelog: [
+      { v: "v11.20", date: "2026-12-15", items: ["NeverCrisis 1.0.7j 등 더 새로운 서버를 먼저 깔아 둔 폴더에서 설치가 멈추던 문제 수정(서버는 그대로 두고 한국어만 적용)", "번역 내용은 v11.10과 같음(v11.10을 문제없이 설치했다면 다시 설치하지 않아도 됨)"] },
       { v: "v11.10", date: "2026-12-14", items: ["게임 폴더를 확인하고 고를 수 있는 설치 창 추가", "번역 내용은 v11.00과 같음(v11.00 설치자는 다시 설치하지 않아도 됨)"] },
       { v: "v11.00", date: "2026-12-03", items: ["메뉴·스토리 대사·동영상 자막 한국어 적용", "검은 화면 대응 서버와 진단 도구 포함"] },
     ],
@@ -776,6 +777,7 @@ const PATCHES = [
 ];
 
 const NOTICES = [
+  { date: "2026-12-15", tag: "업데이트", title: "FF7 에버 크라이시스 한글패치 v11.20 배포", body: "NeverCrisis 1.0.7j처럼 더 새로운 오프라인 서버를 먼저 깔아 둔 게임 폴더에서 한글패치 설치가 멈추던 문제를 고쳤습니다. 이 경우 서버는 그대로 두고 한국어만 적용합니다. 번역 내용은 v11.10과 같아서 문제없이 설치했다면 다시 설치하지 않아도 됩니다." },
   { date: "2026-12-14", tag: "업데이트", title: "한글패치 16종에 설치 창 추가", body: "캐서린 클래식 v1.10, 크라잉 선즈 v1.10, VtM 뉴욕 2부작 v1.10, 하이 온 라이프 v1.10, Chained Together v1.10, 이스 I·II v1.40, Felghana v1.50, Origin v1.10, Celceta v1.20, VI v0.93, SEVEN v1.10, 브레스 오브 파이어 IV v1.10, UMVC3 v1.10, FF7 에버 크라이시스 v11.10, Having a HARD Time v1.20을 배포합니다. 설치 파일을 실행하면 게임 폴더를 확인하고 직접 고를 수 있는 설치 창이 열립니다. 설치 창은 레지스트리를 읽거나 쓰지 않습니다. 번역 내용은 이전 판과 같아서 이미 설치했다면 다시 설치하지 않아도 됩니다." },
   { date: "2026-12-14", tag: "업데이트", title: ".hack//G.U. 라스트 리코드 한글패치 v0.50 배포", body: "F 드라이브가 없는 PC에서 설치가 중단되던 문제를 고쳤고, 게임 폴더를 확인하고 고를 수 있는 설치 창을 넣었습니다. 번역 내용은 v0.40과 같아서 v0.40을 설치했다면 다시 설치하지 않아도 됩니다." },
   { date: "2026-12-14", tag: "업데이트", title: "캐서린 클래식 · 크라잉 선즈 · VtM 뉴욕 2부작 한글패치 배포", body: "캐서린 클래식 v1.00, 크라잉 선즈 v1.00, 뱀파이어: 더 마스커레이드 코테리 오브 뉴욕·섀도우 오브 뉴욕 v1.00을 배포합니다. 게임 데이터 없이 내 PC의 원본에 차분을 적용하는 설치기를 씁니다." },
