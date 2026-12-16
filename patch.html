@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>패치 상세 — 우리말 패치 아카이브</title>
-<link rel="stylesheet" href="style.css?v=20261215d">
-<script src="data.js?v=20261215d"></script>
-<script src="firebase-config.js?v=20261215d"></script>
-<script src="common.js?v=20261215d"></script>
+<link rel="stylesheet" href="style.css?v=20261216a">
+<script src="data.js?v=20261216a"></script>
+<script src="firebase-config.js?v=20261216a"></script>
+<script src="common.js?v=20261216a"></script>
 </head>
 <body>
 <div class="layout">
@@ -57,8 +57,8 @@ if (!p) {
           ${p.credits.length ? `<h3>만든 사람들</h3>
             <div class="credits">${p.credits.map(([role, who]) => `<span><em>${esc(role)}</em>${esc(who)}</span>`).join("")}</div>` : ""}
 
-          <h3 id="talk"><span id="bug"></span>소감·오류 제보</h3>
-          <p>로그인 없이 닉네임만 적고 남길 수 있어요.</p>
+          <h3 id="talk">소감</h3>
+          <p>로그인 없이 닉네임만 적고 남길 수 있어요. 오류는 <a href="report.html?game=${encodeURIComponent(p.id)}">오류 제보 게시판</a>에 남겨 주세요.</p>
           <div id="board"></div>
         </div>
 
@@ -67,7 +67,8 @@ if (!p) {
         <div class="size">${canDownload ? `${esc(p.file)} · ${esc(p.size)}` : "아직 배포 전입니다"}</div>
         <a class="btn fill block${canDownload ? "" : " disabled"}" href="${esc(p.download)}">${svg("down")}다운로드</a>
         ${p.repo ? `<a class="btn block" href="${esc(p.repo)}">${svg("code")}GitHub 저장소</a>
-        <a class="btn block" href="#talk">소감·오류 제보</a>` : `<a class="btn block" href="#talk">소감·오류 제보</a>`}
+        <a class="btn block" href="report.html?game=${encodeURIComponent(p.id)}">오류 제보</a>` : `<a class="btn block" href="report.html?game=${encodeURIComponent(p.id)}">오류 제보</a>`}
+        <a class="btn block" href="#talk">소감 남기기</a>
         ${hasProg ? `<div class="prog-label"><b>번역 진행률</b><span>${p.progress}%</span></div>${bar(p)}` : ""}
         <div class="spec">
           <div><span>대상 게임 버전</span><b>${esc(p.gameVersion)}</b></div>
@@ -80,15 +81,14 @@ if (!p) {
 renderChrome("list");
 </script>
 <script type="module">
-import { mountBoard } from "./talk.js?v=20261215d";
+import { mountBoard } from "./talk.js?v=20261216a";
 const el = document.getElementById("board");
 if (el) {
-  const want = location.hash === "#talk" || location.hash === "#bug";
+  if (location.hash === "#bug") location.replace("report.html?game=" + encodeURIComponent(new URLSearchParams(location.search).get("id") || ""));
+  const want = location.hash === "#talk";
   const go = () => { if (want) document.getElementById("talk").scrollIntoView({ behavior: "instant" }); };
   go();
-  await mountBoard(el, { thread: new URLSearchParams(location.search).get("id"), kinds: ["review", "bug"] });
-  const bug = location.hash === "#bug" && el.querySelector('input[type=radio][value="bug"]');
-  if (bug) { bug.checked = true; bug.form?.dispatchEvent(new Event("change")); }
+  await mountBoard(el, { thread: new URLSearchParams(location.search).get("id"), kinds: ["review"] });
   go();
 }
 </script>

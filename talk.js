@@ -1,11 +1,19 @@
 /* 방명록·소감·오류 제보 (Firebase Firestore)
-   글 위치: threads/{스레드}/posts/{글}. 스레드는 'guestbook' 또는 패치 id.
+   글 위치: threads/{스레드}/posts/{글}.
+   스레드: 'guestbook'(방명록), 'bugs'(오류 제보 통합 게시판, 글마다 game 필드), 패치 id(소감).
    글쓰기는 익명 로그인 + limits/{uid} 문서로 30초에 한 번만 허용됩니다(보안 규칙). */
 const V = "13.5.1";
 const SDK = `https://www.gstatic.com/firebasejs/${V}/`;
 const PAGE = 20;
 const WAIT_SEC = 30;
 const KIND = { guest: "방명록", review: "소감", bug: "오류 제보" };
+const ETC = { id: "etc", label: "기타 / 사이트" };
+function gameInfo(id) {
+  if (!id) return null;
+  if (id === ETC.id) return { label: ETC.label, href: "" };
+  const p = (typeof PATCHES !== "undefined" ? PATCHES : []).find(x => x.id === id);
+  return { label: p ? p.title : id, href: p ? `patch.html?id=${encodeURIComponent(id)}` : "" };
+}
 
 let fb = null;
 async function boot() {
@@ -52,6 +60,14 @@ function postEl(doc, thread, extra) {
   const time = document.createElement("time");
   time.textContent = fmt(d.createdAt);
   head.append(name, kind);
+  const g = gameInfo(d.game);
+  if (g) {
+    const tag = document.createElement(g.href ? "a" : "span");
+    tag.className = "game-tag";
+    if (g.href) tag.href = g.href;
+    tag.textContent = g.label;
+    head.append(tag);
+  }
   if (extra) {
     const where = document.createElement("a");
     where.className = "where";
@@ -79,7 +95,7 @@ function postEl(doc, thread, extra) {
 }
 
 /* 게시판: 글쓰기 폼 + 목록 */
-export async function mountBoard(root, { thread, kinds }) {
+export async function mountBoard(root, { thread, kinds, games, preset }) {
   root.classList.add("board");
   root.innerHTML = `<div class="board-msg">불러오는 중…</div>`;
   let f;
@@ -97,6 +113,8 @@ export async function mountBoard(root, { thread, kinds }) {
         ${kinds.length > 1 ? `<div class="seg">${kinds.map((k, i) =>
           `<label><input type="radio" name="kind" value="${k}"${i ? "" : " checked"}><span>${KIND[k]}</span></label>`).join("")}</div>`
           : `<input type="hidden" name="kind" value="${kinds[0]}">`}
+        ${games ? `<select name="game" required><option value="">어느 게임인가요?</option>${games.concat([ETC]).map(g =>
+          `<option value="${g.id}">${g.label.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c])}</option>`).join("")}</select>` : ""}
       </div>
       <textarea name="body" maxlength="1000" rows="4" required></textarea>
       <input name="website" class="hp" tabindex="-1" aria-hidden="true">
@@ -111,6 +129,7 @@ export async function mountBoard(root, { thread, kinds }) {
   const note = root.querySelector(".note");
   const ta = form.body;
   form.name.value = savedName;
+  if (games && preset && [...form.game.options].some(o => o.value === preset)) form.game.value = preset;
   const ph = { guest: "자유롭게 남겨 주세요.", review: "써 보신 소감을 남겨 주세요.", bug: "어느 장면에서 어떤 문제가 있었는지 적어 주세요. 게임 버전과 패치 버전을 함께 적어 주시면 빨리 고칠 수 있어요." };
   const setPh = () => { ta.placeholder = ph[form.kind.value] || ph.guest; };
   form.addEventListener("change", setPh); setPh();
@@ -138,6 +157,8 @@ export async function mountBoard(root, { thread, kinds }) {
     if (form.website.value) return;
     const name = form.name.value.trim(), body = ta.value.trim(), kind = form.kind.value;
     if (!name || body.length < 2) { note.textContent = "닉네임과 내용을 적어 주세요."; return; }
+    const game = games ? form.game.value : "";
+    if (games && !game) { note.textContent = "어느 게임인지 골라 주세요."; form.game.focus(); return; }
     let lastAt = 0;
     try { lastAt = +localStorage.getItem("talk-last") || 0; } catch (e) {}
     const left = Math.ceil((lastAt + WAIT_SEC * 1000 - Date.now()) / 1000);
@@ -149,7 +170,9 @@ export async function mountBoard(root, { thread, kinds }) {
       const uid = au.currentUser.uid;
       const batch = fs.writeBatch(db);
       batch.set(fs.doc(db, "limits", uid), { last: fs.serverTimestamp() });
-      batch.set(fs.doc(col), { kind, name, body, createdAt: fs.serverTimestamp(), uid });
+      const post = { kind, name, body, createdAt: fs.serverTimestamp(), uid };
+      if (games) post.game = game;
+      batch.set(fs.doc(col), post);
       await batch.commit();
       try { localStorage.setItem("talk-name", name); localStorage.setItem("talk-last", String(Date.now())); } catch (e) {}
       ta.value = ""; root.querySelector(".count").textContent = "0 / 1000";
@@ -188,7 +211,7 @@ export async function mountAdmin(root) {
   root.querySelector(".uid").textContent = user.uid;
   root.querySelector(".out").onclick = async () => { await auth.signOut(au); location.reload(); };
   const list = root.querySelector(".posts");
-  const threads = [{ id: "guestbook", label: "방명록", href: "guestbook.html" }]
+  const threads = [{ id: "bugs", label: "오류 제보 게시판", href: "report.html" }, { id: "guestbook", label: "방명록", href: "guestbook.html" }]
     .concat(PATCHES.map(p => ({ id: p.id, label: p.title, href: `patch.html?id=${p.id}#talk` })));
   const all = [];
   await Promise.all(threads.map(async t => {
