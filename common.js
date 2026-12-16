@@ -83,3 +83,21 @@ function renderChrome(active) {
   footer.textContent = `© ${new Date().getFullYear()} ${SITE.name} · 본 패치는 비공식 팬 번역이며 원작의 모든 권리는 각 개발사·퍼블리셔에 있습니다.`;
   document.querySelector("main").append(footer);
 }
+
+/* 방문 수 세기: 날짜별 stats/{YYYY-MM-DD} 문서에 views(조회) +1, 그날 처음 온 브라우저면 visitors(방문자) +1.
+   읽기는 관리자만 가능(보안 규칙). 로컬 미리보기와 관리 페이지는 세지 않습니다. */
+(function countVisit() {
+  try {
+    if (!/github\.io$/.test(location.hostname) || /admin\.html$/.test(location.pathname)) return;
+    const day = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10); // 한국 시간 기준 날짜
+    let first = 1;
+    try { first = localStorage.getItem("visit-day") === day ? 0 : 1; localStorage.setItem("visit-day", day); } catch (e) {}
+    const P = "projects/guest-3e69e/databases/(default)/documents";
+    const inc = n => ({ integerValue: String(n) });
+    const fieldTransforms = [{ fieldPath: "views", increment: inc(1) }, { fieldPath: "visitors", increment: inc(first) }];
+    fetch(`https://firestore.googleapis.com/v1/${P}:commit?key=AIzaSyAaYVTyKxqcoNtjOIlPYUUczrf16xneM2M`, {
+      method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true,
+      body: JSON.stringify({ writes: [{ transform: { document: `${P}/stats/${day}`, fieldTransforms } }] }),
+    }).catch(() => {});
+  } catch (e) {}
+})();

@@ -207,9 +207,12 @@ export async function mountAdmin(root) {
       로그인: ${user.email ? "구글 계정" : ""} · 내 UID <code class="uid"></code>
       ${admin ? "" : "<br>이 UID를 firebase-config.js의 ADMIN_UIDS와 보안 규칙의 관리자 목록에 넣으면 삭제할 수 있습니다."}</div>
     <div class="act"><button class="btn out" type="button">로그아웃</button></div>
+    ${admin ? `<h3>방문</h3><div class="stat-wrap" id="visits"><div class="board-msg">불러오는 중…</div></div>
+    <h3>다운로드</h3><p class="board-msg sub">GitHub Releases에 기록된 누적 다운로드 수입니다.</p><div class="stat-wrap" id="downloads"><div class="board-msg">불러오는 중…</div></div>` : ""}
     <h3>최근 글</h3><div class="posts"></div>`;
   root.querySelector(".uid").textContent = user.uid;
   root.querySelector(".out").onclick = async () => { await auth.signOut(au); location.reload(); };
+  if (admin) { loadVisits(f, root.querySelector("#visits")); loadDownloads(root.querySelector("#downloads")); }
   const list = root.querySelector(".posts");
   const threads = [{ id: "bugs", label: "오류 제보 게시판", href: "report.html" }, { id: "guestbook", label: "방명록", href: "guestbook.html" }]
     .concat(PATCHES.map(p => ({ id: p.id, label: p.title, href: `patch.html?id=${p.id}#talk` })));
@@ -221,4 +224,54 @@ export async function mountAdmin(root) {
   all.sort((a, b) => (b.d.data().createdAt?.toMillis() || 0) - (a.d.data().createdAt?.toMillis() || 0));
   list.innerHTML = all.length ? "" : `<div class="board-msg">아직 글이 없습니다.</div>`;
   all.slice(0, 200).forEach(({ d, t }) => list.append(postEl(d, t.id, { href: t.href, label: t.label })));
+}
+
+/* 관리자용 통계: 방문 (stats/{날짜}) */
+async function loadVisits({ fs, db }, box) {
+  try {
+    const snap = await fs.getDocs(fs.query(fs.collection(db, "stats"), fs.orderBy(fs.documentId(), "desc"), fs.limit(60)));
+    const rows = snap.docs.map(d => ({ day: d.id, views: d.data().views || 0, visitors: d.data().visitors || 0 }));
+    if (!rows.length) { box.innerHTML = `<div class="board-msg">아직 기록이 없습니다. 사이트에 방문이 생기면 여기에 쌓입니다.</div>`; return; }
+    const sum = (list, k) => list.reduce((a, r) => a + r[k], 0);
+    const today = rows[0], week = rows.slice(0, 7), month = rows.slice(0, 30);
+    const max = Math.max(...month.map(r => r.views), 1);
+    box.innerHTML = `
+      <div class="stat-cards">
+        <div><span>오늘 (${today.day.slice(5).replace("-", ".")})</span><b>${today.visitors.toLocaleString()}</b><small>조회 ${today.views.toLocaleString()}</small></div>
+        <div><span>최근 7일</span><b>${sum(week, "visitors").toLocaleString()}</b><small>조회 ${sum(week, "views").toLocaleString()}</small></div>
+        <div><span>최근 30일</span><b>${sum(month, "visitors").toLocaleString()}</b><small>조회 ${sum(month, "views").toLocaleString()}</small></div>
+        <div><span>기록된 전체</span><b>${sum(rows, "visitors").toLocaleString()}</b><small>조회 ${sum(rows, "views").toLocaleString()}</small></div>
+      </div>
+      <table class="stat-table"><thead><tr><th>날짜</th><th>방문자</th><th>조회</th><th></th></tr></thead><tbody>
+        ${month.map(r => `<tr><td>${r.day.replace(/-/g, ".")}</td><td>${r.visitors.toLocaleString()}</td><td>${r.views.toLocaleString()}</td>
+          <td class="barcell"><i style="width:${Math.round(r.views / max * 100)}%"></i></td></tr>`).join("")}
+      </tbody></table>
+      <p class="board-msg sub">방문자는 하루에 한 번만 세는 브라우저 수, 조회는 페이지를 연 횟수입니다.</p>`;
+  } catch (e) { box.innerHTML = `<div class="board-msg">방문 기록을 불러오지 못했습니다: ${e.code || e.message}</div>`; }
+}
+
+/* 관리자용 통계: 다운로드 (GitHub Releases 누적 다운로드 수) */
+async function loadDownloads(box) {
+  const list = (typeof PATCHES !== "undefined" ? PATCHES : []).filter(p => /github\.com\/[^/]+\/[^/]+/.test(p.repo || ""));
+  const rows = await Promise.all(list.map(async p => {
+    const m = p.repo.match(/github\.com\/([^/]+)\/([^/#?]+)/);
+    try {
+      const r = await fetch(`https://api.github.com/repos/${m[1]}/${m[2]}/releases?per_page=100`);
+      if (!r.ok) return { p, err: r.status === 403 ? "요청 한도 초과" : `오류 ${r.status}` };
+      const rel = await r.json();
+      const count = a => a.reduce((n, x) => n + (x.download_count || 0), 0);
+      const total = rel.reduce((n, x) => n + count(x.assets || []), 0);
+      const latest = rel.find(x => !x.draft);
+      return { p, total, latest: latest ? { tag: latest.tag_name, n: count(latest.assets || []) } : null };
+    } catch (e) { return { p, err: "불러오기 실패" }; }
+  }));
+  rows.sort((a, b) => (b.total || 0) - (a.total || 0));
+  const all = rows.reduce((n, r) => n + (r.total || 0), 0);
+  const e = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  box.innerHTML = `
+    <div class="stat-cards"><div><span>전체 다운로드</span><b>${all.toLocaleString()}</b><small>패치 ${rows.length}개</small></div></div>
+    <table class="stat-table"><thead><tr><th>패치</th><th>누적</th><th>최신 판</th><th>최신 판 다운로드</th></tr></thead><tbody>
+      ${rows.map(r => `<tr><td><a href="patch.html?id=${encodeURIComponent(r.p.id)}">${e(r.p.title)}</a></td>
+        ${r.err ? `<td colspan="3" class="muted">${e(r.err)}</td>` : `<td>${r.total.toLocaleString()}</td><td>${r.latest ? e(r.latest.tag) : "-"}</td><td>${r.latest ? r.latest.n.toLocaleString() : "-"}</td>`}</tr>`).join("")}
+    </tbody></table>`;
 }
