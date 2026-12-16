@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>우리말 패치 아카이브 — 게임 한글패치 모음</title>
 <meta name="description" content="비공식 유저 게임 한글패치를 무료로 배포합니다. 지원 버전과 변경 내역을 확인하세요.">
-<link rel="stylesheet" href="style.css?v=20261216a">
-<script src="data.js?v=20261216a"></script>
-<script src="common.js?v=20261216a"></script>
+<link rel="stylesheet" href="style.css?v=20261216b">
+<script src="data.js?v=20261216b"></script>
+<script src="common.js?v=20261216b"></script>
 </head>
 <body>
 <div class="layout">
@@ -25,8 +25,12 @@
     <div class="seg" id="seg">
       <button class="on" data-s="all">전체</button><button data-s="done">배포 중</button><button data-s="wip">부분 번역</button><button data-s="plan">준비 중</button>
     </div>
+    <div class="view-toggle" id="view" role="group" aria-label="보기 방식">
+      <button type="button" data-v="list" title="리스트로 보기" aria-label="리스트로 보기"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></button>
+      <button type="button" data-v="grid" title="아이콘으로 보기" aria-label="아이콘으로 보기"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg></button>
+    </div>
   </div>
-  <div class="list">
+  <div class="list" id="listBox">
     <div class="list-head"><span>게임</span><span>상태</span><span>패치 버전</span><span>용량</span><span>업데이트</span><span></span></div>
     <div id="rows"></div>
   </div>
@@ -73,12 +77,34 @@ document.getElementById("feature").innerHTML = `
 
 const rows = document.getElementById("rows"), q = document.getElementById("q");
 let filter = "all";
+let view = (() => { try { return localStorage.getItem("patch-view") === "grid" ? "grid" : "list"; } catch (e) { return "list"; } })();
+const listBox = document.getElementById("listBox");
+function setView(v) {
+  view = v;
+  try { localStorage.setItem("patch-view", v); } catch (e) {}
+  listBox.classList.toggle("as-grid", v === "grid");
+  document.querySelectorAll("#view button").forEach(b => {
+    const on = b.dataset.v === v;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on);
+  });
+  render();
+}
+document.getElementById("view").onclick = e => { const b = e.target.closest("button"); if (b) setView(b.dataset.v); };
 function render() {
   const kw = q.value.trim().toLowerCase();
   const list = sorted.filter(p =>
     (p.title + " " + p.original).toLowerCase().includes(kw) && (filter === "all" || p.status === filter));
   document.getElementById("count").textContent = `${list.length}개`;
-  rows.innerHTML = list.map(p => `
+  rows.innerHTML = (view === "grid" ? list.map(p => `
+    <a class="card" href="patch.html?id=${p.id}">
+      <span ${artAttrs(p, "card-art")}>${artText(p)}</span>
+      <div class="card-body">
+        <b>${esc(p.title)}</b>
+        <small>${esc(p.original)}</small>
+        <div class="card-meta">${statusTag(p)}${adultTag(p)}<span class="num">${esc(p.version)}</span></div>
+      </div>
+    </a>`).join("") : list.map(p => `
     <a class="item" href="patch.html?id=${p.id}">
       <div class="game"><span ${artAttrs(p)}>${artText(p)}</span><div><b>${esc(p.title)}</b><small>${esc(p.original)} · ${esc(p.platforms)}</small></div></div>
       <div>${statusTag(p)}${adultTag(p)}</div>
@@ -86,7 +112,7 @@ function render() {
       <div class="date">${esc(p.size)}</div>
       <div class="date">${dotDate(p.updated)}</div>
       <div class="go">›</div>
-    </a>`).join("") || `<div class="empty">"${esc(q.value)}"에 맞는 패치가 없어요.</div>`;
+    </a>`).join("")) || `<div class="empty">"${esc(q.value)}"에 맞는 패치가 없어요.</div>`;
 }
 q.oninput = render;
 document.getElementById("seg").onclick = e => {
@@ -94,7 +120,7 @@ document.getElementById("seg").onclick = e => {
   document.querySelectorAll("#seg button").forEach(x => x.classList.toggle("on", x === b));
   filter = b.dataset.s; render();
 };
-render();
+setView(view);
 
 document.getElementById("news").innerHTML = NOTICES.slice(0, 4)
   .map(n => `<li><time>${shortDate(n.date)}</time><span>${esc(n.title)}</span></li>`).join("");
