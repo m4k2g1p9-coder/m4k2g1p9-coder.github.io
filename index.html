@@ -5,17 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>우리말 패치 아카이브 — 게임 한글패치 모음</title>
 <meta name="description" content="비공식 유저 게임 한글패치를 무료로 배포합니다. 지원 버전과 변경 내역을 확인하세요.">
-<link rel="stylesheet" href="style.css?v=20261216c">
-<script src="data.js?v=20261216c"></script>
-<script src="common.js?v=20261216c"></script>
+<link rel="stylesheet" href="style.css?v=20261216d">
+<script src="data.js?v=20261216d"></script>
+<script src="common.js?v=20261216d"></script>
 </head>
 <body>
 <div class="layout">
 <main>
-  <div class="eyebrow" id="eyebrow"></div>
-  <h1>게임 한글패치 아카이브</h1>
-  <p class="lead">직접 만든 비공식 한글패치를 한곳에 모았습니다. 모든 파일은 GitHub Releases에서 받으며, 패치마다 대상 게임 버전과 변경 내역을 함께 확인하세요.</p>
-  <div class="stats" id="stats"></div>
+  <div class="home-top">
+    <div class="home-intro">
+      <div class="eyebrow" id="eyebrow"></div>
+      <h1>게임 한글패치 아카이브</h1>
+      <p class="lead">직접 만든 비공식 한글패치를 한곳에 모았습니다. 모든 파일은 GitHub Releases에서 받으며, 패치마다 대상 게임 버전과 변경 내역을 함께 확인하세요.</p>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="panel home-news">
+      <h3>최근 소식 <a href="notices.html">전체 보기 →</a></h3>
+      <ul class="log" id="news"></ul>
+    </div>
+  </div>
 
   <div class="feature" id="feature"></div>
 
@@ -35,8 +43,7 @@
     <div id="rows"></div>
   </div>
 
-  <div class="cols">
-    <div class="panel"><h3>최근 소식 <a href="notices.html">전체 보기 →</a></h3><ul class="log" id="news"></ul></div>
+  <div class="cols one">
     <div class="panel" id="faq"><h3>자주 묻는 질문</h3>
       <details><summary>게임이 업데이트되면 패치가 깨져요.</summary><p>게임 업데이트 후 보통 1~3일 안에 대응 버전을 올립니다. 공지사항을 확인해 주세요.</p></details>
       <details><summary>패치를 지우고 싶어요.</summary><p>패치마다 들어 있는 제거·원상복구 도구를 실행하세요. 없는 경우 Steam에서 게임 우클릭 → 속성 → 설치된 파일 → "게임 파일 무결성 검사"를 실행하면 원래대로 돌아갑니다.</p></details>
@@ -122,8 +129,9 @@ document.getElementById("seg").onclick = e => {
 };
 setView(view);
 
-document.getElementById("news").innerHTML = NOTICES.slice(0, 4)
-  .map(n => `<li><time>${shortDate(n.date)}</time><span>${esc(n.title)}</span></li>`).join("");
+const fresh = d => (Date.now() - new Date(d + "T00:00:00+09:00")) < 3 * 86400000;
+document.getElementById("news").innerHTML = NOTICES.slice(0, 5)
+  .map((n, i) => `<li><time>${shortDate(n.date)}</time><a href="notices.html#n${NOTICES.length - i}">${fresh(n.date) ? '<em class="new">N</em>' : ""}${esc(n.title)}</a></li>`).join("");
 </script>
 </body>
 </html>
