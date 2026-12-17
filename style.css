@@ -373,3 +373,18 @@ a.game-tag:hover{text-decoration:underline}
 .barcell{width:40%}
 .barcell i{display:block;height:8px;border-radius:4px;background:var(--key);min-width:2px}
 .board-msg.sub{font-size:13px;color:var(--faint);padding:4px 0;text-align:left}
+
+/* 관리자 답변 / 처리 상태 */
+.post .reply{margin-top:10px;padding:10px 12px;border-left:3px solid var(--key);background:var(--key-soft);border-radius:0 8px 8px 0}
+.post .reply-head{display:flex;gap:8px;align-items:center;font-size:13px}
+.post .reply-head b{color:var(--key)}
+.post .reply-head time{color:var(--faint);margin-left:auto;font-variant-numeric:tabular-nums}
+.post .reply p{margin-top:4px;font-size:14px}
+.post-head .fix-st{font-size:12px;font-weight:700;border-radius:5px;padding:1px 7px}
+.post-head .fix-st.s-fixed{color:var(--done);background:var(--done-soft)}
+.post-head .fix-st.s-checking{color:var(--wip);background:var(--wip-soft)}
+.post .reply-form{margin-top:10px;display:grid;gap:8px}
+.post .reply-form textarea{width:100%;font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);resize:vertical}
+.post .reply-form .foot{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.post .reply-form select{font:inherit;font-size:13.5px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.post .reply-form .note{flex:1;font-size:13px;color:var(--sub)}

@@ -50,6 +50,7 @@ function postEl(doc, thread, extra) {
   const d = doc.data();
   const el = document.createElement("article");
   el.className = "post";
+  el._extra = extra;
   const head = document.createElement("div");
   head.className = "post-head";
   const name = document.createElement("b");
@@ -75,7 +76,21 @@ function postEl(doc, thread, extra) {
     where.textContent = extra.label;
     head.append(where);
   }
+  if (d.state && STATE[d.state]) {
+    const st = document.createElement("span");
+    st.className = "fix-st s-" + d.state;
+    st.textContent = STATE[d.state];
+    head.append(st);
+  }
   head.append(time);
+  if (isAdmin()) {
+    const rep = document.createElement("button");
+    rep.type = "button";
+    rep.className = "del rep";
+    rep.textContent = d.reply ? "답변 고치기" : "답변";
+    rep.onclick = () => openReply(el, doc, d);
+    head.append(rep);
+  }
   if (isAdmin()) {
     const del = document.createElement("button");
     del.type = "button";
@@ -91,7 +106,67 @@ function postEl(doc, thread, extra) {
   const body = document.createElement("p");
   body.textContent = d.body;
   el.append(head, body);
+  if (d.reply) el.append(replyEl(d));
   return el;
+}
+
+/* 관리자 답변 */
+const STATE = { checking: "확인 중", fixed: "수정 완료" };
+function replyEl(d) {
+  const box = document.createElement("div");
+  box.className = "reply";
+  const h = document.createElement("div");
+  h.className = "reply-head";
+  const who = document.createElement("b");
+  who.textContent = "관리자 답변";
+  const t = document.createElement("time");
+  t.textContent = fmt(d.replyAt);
+  h.append(who, t);
+  const p = document.createElement("p");
+  p.textContent = d.reply;
+  box.append(h, p);
+  return box;
+}
+function openReply(el, doc, d) {
+  if (el.querySelector(".reply-form")) return;
+  const form = document.createElement("form");
+  form.className = "reply-form";
+  form.innerHTML = `
+    <textarea maxlength="2000" rows="3" placeholder="답변을 적어 주세요. 예) v1.11에서 고쳤습니다. 새 버전을 받아 주세요."></textarea>
+    <div class="row foot">
+      <select><option value="">상태 표시 없음</option><option value="checking">확인 중</option><option value="fixed">수정 완료</option></select>
+      <span class="note"></span>
+      ${d.reply ? `<button class="btn out rm" type="button">답변 지우기</button>` : ""}
+      <button class="btn out cancel" type="button">취소</button>
+      <button class="btn fill" type="submit">저장</button>
+    </div>`;
+  const ta = form.querySelector("textarea"), sel = form.querySelector("select"), note = form.querySelector(".note");
+  ta.value = d.reply || "";
+  sel.value = d.state || (d.kind === "bug" ? "fixed" : "");
+  const done = async patch => {
+    note.textContent = "저장 중…";
+    try {
+      await fb.fs.updateDoc(doc.ref, patch);
+      const fresh = await fb.fs.getDoc(doc.ref);
+      el.replaceWith(postEl(fresh, null, el._extra));
+    } catch (e) { note.textContent = "저장하지 못했습니다: " + (e.code || e.message); }
+  };
+  form.onsubmit = ev => {
+    ev.preventDefault();
+    const text = ta.value.trim();
+    if (!text && !sel.value) { note.textContent = "답변이나 상태를 골라 주세요."; return; }
+    const del = fb.fs.deleteField();
+    done({ reply: text || del, replyAt: fb.fs.serverTimestamp(), state: sel.value || del });
+  };
+  form.querySelector(".cancel").onclick = () => form.remove();
+  const rm = form.querySelector(".rm");
+  if (rm) rm.onclick = () => {
+    if (!confirm("답변과 상태 표시를 지울까요?")) return;
+    const del = fb.fs.deleteField();
+    done({ reply: del, replyAt: del, state: del });
+  };
+  el.append(form);
+  ta.focus();
 }
 
 /* 게시판: 글쓰기 폼 + 목록 */

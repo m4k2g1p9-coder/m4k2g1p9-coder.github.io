@@ -42,6 +42,7 @@ const ICON = {
   heart: '<path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/>',
   down: '<path d="M12 4v12M6 11l6 6 6-6M5 20h14"/>',
   code: '<path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
+  lock: '<rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>',
 };
 const svg = k => `<svg viewBox="0 0 24 24">${ICON[k]}</svg>`;
 
@@ -62,6 +63,7 @@ function renderChrome(active) {
       <a href="${esc(SITE.github)}">${svg("code")}GitHub</a>
       ${link("report.html", "bug", "오류 제보")}
       ${link("guestbook.html", "chat", "방명록")}
+      ${link("admin.html", "lock", "관리자")}
     </nav>
     <div class="side-foot">
       <div class="side-note">패치는 무료이며 정품 게임에서만 사용해 주세요. 재배포 시 출처를 밝혀 주세요.</div>
