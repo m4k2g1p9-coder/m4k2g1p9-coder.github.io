@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>오류 제보 — 우리말 패치 아카이브</title>
-<link rel="stylesheet" href="style.css?v=20261217a">
-<script src="data.js?v=20261217a"></script>
-<script src="common.js?v=20261217a"></script>
-<script src="firebase-config.js?v=20261217a"></script>
+<link rel="stylesheet" href="style.css?v=20261218a">
+<script src="data.js?v=20261218a"></script>
+<script src="common.js?v=20261218a"></script>
+<script src="firebase-config.js?v=20261218a"></script>
 </head>
 <body>
 <div class="layout">
@@ -29,7 +29,7 @@
 </div>
 <script>renderChrome("bug");</script>
 <script type="module">
-import { mountBoard } from "./talk.js?v=20261217a";
+import { mountBoard } from "./talk.js?v=20261218a";
 const games = PATCHES.filter(p => p.status !== "plan").map(p => ({ id: p.id, label: p.title }));
 const preset = new URLSearchParams(location.search).get("game") || "";
 mountBoard(document.getElementById("board"), { thread: "bugs", kinds: ["bug"], games, preset });

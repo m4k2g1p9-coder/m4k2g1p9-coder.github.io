@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>패치 상세 — 우리말 패치 아카이브</title>
-<link rel="stylesheet" href="style.css?v=20261217a">
-<script src="data.js?v=20261217a"></script>
-<script src="firebase-config.js?v=20261217a"></script>
-<script src="common.js?v=20261217a"></script>
+<link rel="stylesheet" href="style.css?v=20261218a">
+<script src="data.js?v=20261218a"></script>
+<script src="firebase-config.js?v=20261218a"></script>
+<script src="common.js?v=20261218a"></script>
 </head>
 <body>
 <div class="layout">
@@ -81,7 +81,7 @@ if (!p) {
 renderChrome("list");
 </script>
 <script type="module">
-import { mountBoard } from "./talk.js?v=20261217a";
+import { mountBoard } from "./talk.js?v=20261218a";
 const el = document.getElementById("board");
 if (el) {
   if (location.hash === "#bug") location.replace("report.html?game=" + encodeURIComponent(new URLSearchParams(location.search).get("id") || ""));
