@@ -24,6 +24,44 @@ const SITE = {
 
 const PATCHES = [
   {
+    id: "ys-viii",
+    title: "이스 VIII 라크리모사 오브 다나",
+    original: "Ys VIII: Lacrimosa of Dana",
+    platforms: "Steam",
+    status: "done",
+    progress: null,
+    version: "v1.00",
+    gameVersion: "Steam판 (빌드 9885278)",
+    updated: "2026-12-23",
+    size: "79.1MB",
+    file: "Ys-VIII-Korean-Patch-v1.00.zip",
+    download: "https://github.com/m4k2g1p9-coder/ys-viii-korean-patch/releases/download/v1.00/Ys-VIII-Korean-Patch-v1.00.zip",
+    repo: "https://github.com/m4k2g1p9-coder/ys-viii-korean-patch",
+    color: ["#2f9fd8", "#0f2f5c"],
+    cover: "img/ys-viii.jpg",
+    summary: "대사·메뉴·아이템·도감·설명 등 38,000여 개 문구와 글자가 들어간 그림 756장을 한국어로 바꾸는 패치입니다.",
+    description: "Windows용 Steam판 Ys VIII: Lacrimosa of Dana 비공식 한글패치입니다. 대사·메뉴·아이템·도감·설명 등 38,000여 개 문구와 글자가 들어간 그림 756장을 한국어로 바꿉니다. 고유명사는 일본어 원문을 기준으로 옮겼습니다. 한글 글꼴은 Noto Serif KR, Noto Sans KR, 나눔명조(Nanum Myeongjo), 나눔손글씨 펜(Nanum Pen Script), 나눔손글씨 붓(Nanum Brush Script), 검은고딕(Black Han Sans)을 씁니다.",
+    install: [
+      "게임을 완전히 종료하고 ZIP을 새 폴더에 모두 풉니다(안의 data.zip은 풀지 않습니다).",
+      "설치.cmd를 실행하면 설치 창이 열리고 Steam 라이브러리에서 찾은 게임 폴더가 채워집니다. 못 찾으면 [찾아보기...]로 고르거나 관리 → 로컬 파일 보기로 연 폴더를 창에 끌어다 놓습니다. 폴더를 확인하고 [설치]를 누릅니다.",
+      "한국어는 게임의 일본어 자리에 들어갑니다. 설치기가 게임 폴더의 settings.ini에서 표시 언어를 일본어로 맞추므로 따로 바꿀 것은 없습니다. 게임이 영어로 나오면 게임 설정에서 표시 언어를 일본어로 바꾸세요. 음성 언어는 원하는 대로 고르면 됩니다.",
+    ],
+    caution: "게임 본체나 원본 파일은 들어 있지 않습니다. 바뀌는 부분만 담은 차분이라 정품 게임이 있어야 설치됩니다. 설치기가 내 PC의 원본을 SHA-256으로 확인하며, 게임 버전이 다르거나 다른 모드가 적용돼 있으면 아무것도 바꾸지 않고 멈춥니다. Windows 기본 PowerShell만 쓰며 따로 설치할 프로그램은 없습니다. 게임 폴더가 있는 드라이브에 약 4GB의 여유 공간이 필요합니다.",
+    notes: [
+      "제거: 원상복구.cmd를 실행해 창의 [원상복구]를 누릅니다(원본은 게임 폴더의 _ko_patch_backup에 보관됩니다). Steam 업데이트 전에는 먼저 원상복구하세요.",
+      "게임 제목 로고, 오프닝 영상의 제목, 엔딩 영상의 영어 스태프롤은 원본 그대로입니다.",
+      "긴 문장은 줄바꿈이 어색하거나 창에 꽉 차게 보일 수 있습니다.",
+      "일부 그림은 원래 글자를 지운 자리에 옅은 흐림이 남아 있습니다.",
+      "패치 전에 만든 세이브를 불러오면 일부 이름이 예전 언어로 남아 있을 수 있습니다.",
+      "게임 초반 화면까지만 실제로 확인했습니다. 처음부터 끝까지 플레이하며 확인하지는 못했으니, 글자가 깨지거나 잘린 화면이 있으면 Issues로 알려 주세요.",
+      "ZIP SHA-256: 0ecfe66da0b32874aad50090f56d1c45aad8e5c01987e14005c13fb6979e6e88",
+    ],
+    credits: [],
+    changelog: [
+      { v: "v1.00", date: "2026-12-23", items: ["첫 배포: 대사·메뉴·아이템·도감·설명 등 문구 38,000여 개 한글화", "글자가 들어간 그림 756장 한글화(메뉴, 도움말, 지명, 인물 카드 등)", "설치할 때 게임의 표시 언어를 자동으로 맞춤"] },
+    ],
+  },
+  {
     id: "romancing-saga-minstrel-song",
     title: "로맨싱 사가 -민스트럴 송- 리마스터",
     original: "Romancing SaGa -Minstrel Song- Remastered",
@@ -965,6 +1003,7 @@ const PATCHES = [
 ];
 
 const NOTICES = [
+  { date: "2026-12-23", tag: "업데이트", title: "이스 VIII 한글패치 v1.00 배포", body: "이스 VIII 라크리모사 오브 다나 Steam판 한글패치 v1.00을 배포합니다. 설치 창에서 게임 폴더를 확인하고 [설치]를 누르면 됩니다. 게임 초반 화면까지만 실제로 확인했으니 깨지거나 잘린 글자가 보이면 오류 제보로 알려 주세요." },
   { date: "2026-12-23", tag: "업데이트", title: "사가 시리즈 한글패치 5종 v1.00 배포", body: "로맨싱 사가 -민스트럴 송- 리마스터, 로맨싱 사가 3, 사가 프론티어 2 리마스터, 사가 스칼렛 그레이스 야망, 사가 에메랄드 비욘드의 Steam판 한글패치 v1.00을 배포합니다. 설치 창에서 게임 폴더를 확인하고 [설치]를 누르면 됩니다. 게임을 끝까지 플레이하며 확인하지는 못했으니 깨지거나 잘린 글자가 보이면 오류 제보로 알려 주세요." },
   { date: "2026-12-15", tag: "업데이트", title: "FF7 에버 크라이시스 한글패치 v11.20 배포", body: "NeverCrisis 1.0.7j처럼 더 새로운 오프라인 서버를 먼저 깔아 둔 게임 폴더에서 한글패치 설치가 멈추던 문제를 고쳤습니다. 이 경우 서버는 그대로 두고 한국어만 적용합니다. 번역 내용은 v11.10과 같아서 문제없이 설치했다면 다시 설치하지 않아도 됩니다." },
   { date: "2026-12-14", tag: "업데이트", title: "한글패치 16종에 설치 창 추가", body: "캐서린 클래식 v1.10, 크라잉 선즈 v1.10, VtM 뉴욕 2부작 v1.10, 하이 온 라이프 v1.10, Chained Together v1.10, 이스 I·II v1.40, Felghana v1.50, Origin v1.10, Celceta v1.20, VI v0.93, SEVEN v1.10, 브레스 오브 파이어 IV v1.10, UMVC3 v1.10, FF7 에버 크라이시스 v11.10, Having a HARD Time v1.20을 배포합니다. 설치 파일을 실행하면 게임 폴더를 확인하고 직접 고를 수 있는 설치 창이 열립니다. 설치 창은 레지스트리를 읽거나 쓰지 않습니다. 번역 내용은 이전 판과 같아서 이미 설치했다면 다시 설치하지 않아도 됩니다." },
