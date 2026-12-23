@@ -38,7 +38,7 @@ const PATCHES = [
     download: "https://github.com/m4k2g1p9-coder/romancing-saga-minstrel-song-korean-patch/releases/download/v1.00/Romancing-SaGa-Minstrel-Song-Korean-Patch-v1.00.zip",
     repo: "https://github.com/m4k2g1p9-coder/romancing-saga-minstrel-song-korean-patch",
     color: ["#d8433b", "#1d2a5b"],
-    cover: "img/romancing-saga-minstrel-song.jpg",
+    cover: "img/romancing-saga-minstrel-song.jpg?v=2",
     summary: "대사 8,759개와 메뉴·아이템·설명 29,115개 문구, 그림 속 글자 605장을 한국어로 바꾸는 패치입니다.",
     description: "Windows용 Steam판 Romancing SaGa -Minstrel Song- Remastered 비공식 한글패치입니다. 대사 8,759개와 메뉴·아이템·설명 29,115개 문구, 그림 속 글자 605장을 한국어로 바꿉니다. 인물·지명·용어는 공식 한국어판 게임 화면에 나오는 표기를 기준으로 했고, 일부는 다르게 정했습니다. 한글 글꼴은 Noto Serif KR, Noto Sans KR, 고운바탕(Gowun Batang), 고운돋움(Gowun Dodum)을 씁니다.",
     install: [
@@ -150,7 +150,7 @@ const PATCHES = [
     download: "https://github.com/m4k2g1p9-coder/saga-scarlet-grace-korean-patch/releases/download/v1.00/SaGa-SCARLET-GRACE-Korean-Patch-v1.00.zip",
     repo: "https://github.com/m4k2g1p9-coder/saga-scarlet-grace-korean-patch",
     color: ["#e0402a", "#1a0f14"],
-    cover: "img/saga-scarlet-grace.jpg",
+    cover: "img/saga-scarlet-grace.jpg?v=2",
     summary: "대사·이벤트 64,815개와 메뉴·아이템·설명 12,565개 문구, 그림 속 글자 168장을 한국어로 바꾸고, 오프닝 영상에 한글 자막 28개를 넣는 패치입니다.",
     description: "Windows용 Steam판 SaGa SCARLET GRACE: AMBITIONS 비공식 한글패치입니다. 대사·이벤트 64,815개와 메뉴·아이템·설명 12,565개 문구, 그림 속 글자 168장을 한국어로 바꾸고, 오프닝 영상에 한글 자막 28개를 넣습니다. 인물·지명·용어는 공식 한국어판 게임 화면에 나오는 표기를 기준으로 했고, 일부는 다르게 정했습니다. 한글 글꼴은 고운돋움(Gowun Dodum), Noto Sans KR, Noto Serif KR을 씁니다.",
     install: [
