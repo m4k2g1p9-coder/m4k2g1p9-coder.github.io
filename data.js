@@ -71,12 +71,12 @@ const PATCHES = [
     platforms: "Steam",
     status: "done",
     progress: null,
-    version: "v1.00",
+    version: "v1.10",
     gameVersion: "Steam판 (빌드 20304646)",
-    updated: "2026-12-23",
+    updated: "2026-12-25",
     size: "128MB",
-    file: "Romancing-SaGa-Minstrel-Song-Korean-Patch-v1.00.zip",
-    download: "https://github.com/m4k2g1p9-coder/romancing-saga-minstrel-song-korean-patch/releases/download/v1.00/Romancing-SaGa-Minstrel-Song-Korean-Patch-v1.00.zip",
+    file: "Romancing-SaGa-Minstrel-Song-Korean-Patch-v1.10.zip",
+    download: "https://github.com/m4k2g1p9-coder/romancing-saga-minstrel-song-korean-patch/releases/download/v1.10/Romancing-SaGa-Minstrel-Song-Korean-Patch-v1.10.zip",
     repo: "https://github.com/m4k2g1p9-coder/romancing-saga-minstrel-song-korean-patch",
     color: ["#d8433b", "#1d2a5b"],
     cover: "img/romancing-saga-minstrel-song.jpg?v=2",
@@ -89,15 +89,17 @@ const PATCHES = [
     ],
     caution: "게임 본체나 원본 파일은 들어 있지 않습니다. 바뀌는 부분만 담은 차분이라 정품 게임이 있어야 설치됩니다. 설치기가 내 PC의 원본을 SHA-256으로 확인하며, 게임 버전이 다르거나 다른 모드가 적용돼 있으면 아무것도 바꾸지 않고 멈춥니다. Windows 기본 PowerShell만 쓰며 따로 설치할 프로그램은 없습니다. 게임 폴더가 있는 드라이브에 약 6GB의 여유 공간이 필요합니다.",
     notes: [
+      "이전 판이 설치되어 있으면 원상복구하지 않아도 됩니다. 게임을 끄고 새 ZIP을 새 폴더에 모두 푼 뒤, 새 판의 설치.cmd에서 [설치]를 누르면 바뀐 파일만 교체합니다. 게임 폴더의 _ko_patch_backup은 원본 백업이라 지우면 안 됩니다.",
       "제거: 원상복구.cmd를 실행해 창의 [원상복구]를 누릅니다(원본은 게임 폴더의 _ko_patch_backup에 보관됩니다). Steam 업데이트 전에는 먼저 원상복구하세요.",
       "게임 속 영상은 원본 그대로입니다.",
       "이름 입력 화면의 자판은 가나 그대로여서 한글 이름은 입력할 수 없습니다.",
       "영어로 그려진 메뉴 그림과 로고, 글자를 알아볼 수 없는 작은 그림은 원본 그대로입니다.",
       "게임을 처음부터 끝까지 플레이하며 확인하지는 못했습니다. 글자가 깨지거나 잘린 화면이 있으면 Issues로 알려 주세요.",
-      "ZIP SHA-256: b74f592fc848bebd3bcde7229f42855070fc6e2105e5aa793779498d3ceed2e8",
+      "ZIP SHA-256: 250cfe2c47ddca9750420f209b6730d3716e0a62413710d5773e26198250ac0d",
     ],
     credits: [],
     changelog: [
+      { v: "v1.10", date: "2026-12-25", items: ["선택지가 두 줄로 넘어가 커서와 실제로 고르는 항목이 한 칸씩 어긋나던 문제 수정. 마을 의용군 메뉴를 비롯해 전체 선택지를 다시 재어 넘치던 258줄을 모두 한 줄로 맞춤", "창에 맞추려고 선택지와 안내문 156줄의 문구를 짧게 다듬음(뜻은 같음)", "이전 판이 설치된 상태에서 바로 새 판을 설치할 수 있게 함"] },
       { v: "v1.00", date: "2026-12-23", items: ["첫 배포: 대사 8,759개, 메뉴·아이템·설명 29,115개", "그림 속 글자 605장 한글화", "인물·지명·용어는 공식 한국어판 게임 화면 표기를 기준으로 정리(일부 예외)"] },
     ],
   },
@@ -1011,6 +1013,7 @@ const PATCHES = [
 ];
 
 const NOTICES = [
+  { date: "2026-12-25", tag: "업데이트", title: "로맨싱 사가 -민스트럴 송- 리마스터 한글패치 v1.10", body: "마을 의용군 메뉴 등에서 선택지가 두 줄로 넘어가 커서와 실제로 고르는 항목이 어긋나던 문제를 고쳤습니다. 이전 판이 설치되어 있으면 원상복구 없이 새 판의 [설치]만 누르면 됩니다." },
   { date: "2026-12-24", tag: "업데이트", title: "이스 VIII 한글패치 v1.10", body: "컨트롤러에서 손을 떼면 버튼 안내가 바로 키보드 표시로 돌아가던 문제를 고쳤습니다. 원본 게임에도 있는 문제입니다. 버튼 모양은 시스템 → 옵션 → 표시 → 가이드 표시 아이콘에서 플레이스테이션이나 엑스박스로 고를 수 있습니다. 이전 판이 설치되어 있으면 원상복구 없이 새 판의 [설치]만 누르면 됩니다." },
   { date: "2026-12-24", tag: "업데이트", title: "에픽·GOG 등 Steam이 아닌 폴더에도 설치할 수 있도록 4종 수정", body: "Steam 폴더를 찾지 못하면 설치가 막히던 문제를 고쳤습니다. WWE 2K25 v1.01, 세인츠 로우 IV v1.21, 브레스 오브 파이어 IV v1.11, 파이널 판타지 VII v1.11은 Steam 폴더를 먼저 찾고, 없으면 게임 폴더를 직접 고를 수 있습니다. 나머지 PC 게임 패치는 설치 창에서 이미 폴더를 직접 고를 수 있습니다. 번역은 바뀌지 않았으니 이미 설치했다면 다시 설치하지 않아도 됩니다. 게임 파일이 패치 기준과 다른 판에서는 파일 보호를 위해 설치가 중단될 수 있습니다." },
   { date: "2026-12-23", tag: "업데이트", title: "이스 VIII 한글패치 v1.00 배포", body: "이스 VIII 라크리모사 오브 다나 Steam판 한글패치 v1.00을 배포합니다. 설치 창에서 게임 폴더를 확인하고 [설치]를 누르면 됩니다. 게임 초반 화면까지만 실제로 확인했으니 깨지거나 잘린 글자가 보이면 오류 제보로 알려 주세요." },
