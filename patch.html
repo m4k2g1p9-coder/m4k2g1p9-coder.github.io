@@ -41,6 +41,11 @@ if (!p) {
           <h3>소개</h3>
           <p>${esc(p.description)}</p>
 
+          ${p.changelog.length ? `<h3>변경 내역</h3>
+            <div class="changelog">${p.changelog.map(c => `
+              <div class="ver"><b>${esc(c.v)}</b><time>${dotDate(c.date)}</time>
+              <ul>${c.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>`).join("")}</div>` : ""}
+
           ${p.install.length ? `<h3>설치 방법</h3>
             <ol>${p.install.map(s => `<li>${esc(s)}</li>`).join("")}</ol>` : ""}
 
@@ -48,11 +53,6 @@ if (!p) {
 
           ${p.notes && p.notes.length ? `<h3>알아 둘 점</h3>
             <ul>${p.notes.map(s => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
-
-          ${p.changelog.length ? `<h3>변경 내역</h3>
-            <div class="changelog">${p.changelog.map(c => `
-              <div class="ver"><b>${esc(c.v)}</b><time>${dotDate(c.date)}</time>
-              <ul>${c.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>`).join("")}</div>` : ""}
 
           ${p.credits.length ? `<h3>만든 사람들</h3>
             <div class="credits">${p.credits.map(([role, who]) => `<span><em>${esc(role)}</em>${esc(who)}</span>`).join("")}</div>` : ""}
