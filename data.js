@@ -226,12 +226,12 @@ const PATCHES = [
     platforms: "Steam",
     status: "done",
     progress: null,
-    version: "v1.10",
+    version: "v1.20",
     gameVersion: "Steam판 (빌드 4780673)",
-    updated: "2026-12-25",
+    updated: "2026-12-26",
     size: "564MB",
-    file: "SaGa-SCARLET-GRACE-Korean-Patch-v1.10.zip",
-    download: "https://github.com/m4k2g1p9-coder/saga-scarlet-grace-korean-patch/releases/download/v1.10/SaGa-SCARLET-GRACE-Korean-Patch-v1.10.zip",
+    file: "SaGa-SCARLET-GRACE-Korean-Patch-v1.20.zip",
+    download: "https://github.com/m4k2g1p9-coder/saga-scarlet-grace-korean-patch/releases/download/v1.20/SaGa-SCARLET-GRACE-Korean-Patch-v1.20.zip",
     repo: "https://github.com/m4k2g1p9-coder/saga-scarlet-grace-korean-patch",
     color: ["#e0402a", "#1a0f14"],
     cover: "img/saga-scarlet-grace.jpg?v=2",
@@ -250,10 +250,11 @@ const PATCHES = [
       "창 제목은 시작할 때 원제가 잠시 보일 수 있습니다.",
       "빈 저장 칸의 한글은 글자가 매우 작아 받침이 잘 보이지 않을 수 있습니다.",
       "게임을 처음부터 끝까지 플레이하며 확인하지는 못했습니다. 글자가 깨지거나 잘린 화면이 있으면 Issues로 알려 주세요.",
-      "ZIP SHA-256: c8660a15ec9e876c89f79e57710b2ae375480d574cd2064282a8a2ca50c99c7b",
+      "ZIP SHA-256: 3109df5451e1b803660daf434a6d89c602b758e0ece3722dac267e544f67680e",
     ],
     credits: [],
     changelog: [
+      { v: "v1.20", date: "2026-12-26", items: ["한글 글자의 크기와 간격을 한 단계씩 줄여, 글자가 서로 붙거나 겹쳐 보이던 문제를 고치고 줄넘침을 줄임", "일부 글꼴에서 마침표·쉼표·따옴표 같은 기호의 높이가 위아래로 뒤바뀌어 찍히던 문제 수정"] },
       { v: "v1.10", date: "2026-12-25", items: ["글이 버튼 밖으로 나가던 선택지 2개를 짧게 다듬어 버튼 안에 들어가게 함", "이전 판이 설치된 상태에서 바로 새 판을 설치할 수 있음"] },
       { v: "v1.00", date: "2026-12-23", items: ["첫 배포: 대사·이벤트 64,815개, 메뉴·아이템·설명 12,565개", "그림 속 글자 168장 한글화, 오프닝 영상 한글 자막 28개", "인물·지명·용어는 공식 한국어판 게임 화면 표기를 기준으로 정리(일부 예외)"] },
     ],
@@ -1056,6 +1057,7 @@ const PATCHES = [
 ];
 
 const NOTICES = [
+  { date: "2026-12-26", tag: "업데이트", title: "사가 스칼렛 그레이스 야망 한글패치 v1.20", body: "한글 글자를 조금 작게 다시 그려 글자가 서로 겹쳐 보이던 문제를 고치고 줄넘침을 줄였습니다. 일부 글꼴에서 마침표와 쉼표가 줄 위쪽에 찍히던 문제도 고쳤습니다. 이전 판이 설치되어 있으면 원상복구 없이 새 판의 [설치]만 누르면 됩니다." },
   { date: "2026-12-26", tag: "업데이트", title: "신차원게임 넵튠 VIIR 한글패치 v1.00", body: "Steam판 Megadimension Neptunia VIIR 한글패치를 공개했습니다. 스토리·대화 15,309개와 메뉴·아이템·도움말 등 11,896개 문구, 그림 속 글자 3,707장을 한국어로 바꿉니다. 영상 한글판은 저장소에서 별도 ZIP으로 받을 수 있습니다." },
   { date: "2026-12-25", tag: "업데이트", title: "사가 프론티어 2 리마스터 한글패치 v1.10", body: "선택지가 두 줄로 넘어가 마우스로 고를 때 누른 것과 다른 항목이 선택될 수 있던 문제를 고쳤습니다. 이전 판이 설치되어 있으면 원상복구 없이 새 판의 [설치]만 누르면 됩니다." },
   { date: "2026-12-25", tag: "업데이트", title: "사가 스칼렛 그레이스 야망 한글패치 v1.10", body: "글이 버튼 밖으로 나가던 선택지 2개를 고쳤습니다. 이전 판이 설치되어 있으면 원상복구 없이 새 판의 [설치]만 누르면 됩니다." },
