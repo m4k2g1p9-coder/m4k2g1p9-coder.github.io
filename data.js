@@ -24,6 +24,46 @@ const SITE = {
 
 const PATCHES = [
   {
+    id: "neptunia-viir",
+    title: "신차원게임 넵튠 VIIR",
+    original: "Megadimension Neptunia VIIR",
+    platforms: "Steam",
+    status: "done",
+    progress: null,
+    version: "v1.00",
+    gameVersion: "Steam판 (빌드 3450333)",
+    updated: "2026-12-26",
+    size: "48.6MB (동영상 1.97GB 별도)",
+    file: "Megadimension-Neptunia-VIIR-Korean-Patch-v1.00.zip",
+    download: "https://github.com/m4k2g1p9-coder/megadimension-neptunia-viir-korean-patch/releases/download/v1.00/Megadimension-Neptunia-VIIR-Korean-Patch-v1.00.zip",
+    repo: "https://github.com/m4k2g1p9-coder/megadimension-neptunia-viir-korean-patch",
+    color: ["#b06ae0", "#1d1238"],
+    cover: "img/neptunia-viir.jpg",
+    summary: "스토리·대화 15,309개와 메뉴·아이템·도움말 등 11,896개 문구, 그림 속 글자 3,707장을 한국어로 바꾸는 패치입니다. 동영상 한글판은 별도 ZIP입니다.",
+    description: "Windows용 Steam판 Megadimension Neptunia VIIR 비공식 한글패치입니다. 스토리·대화 15,309개와 메뉴·아이템·도움말 등 11,896개 문구, 그림 속 글자 3,707장을 한국어로 바꿉니다. 별도로 받는 동영상 ZIP은 오프닝과 이벤트 영상 11편(파일 14개)의 화면 글자와 자막을 한국어로 바꿉니다. 한글 글꼴은 Noto Sans KR을 쓰고, 그림 속 글자는 원래 모양에 맞춰 여러 한글 글꼴로 그렸습니다.",
+    install: [
+      "Steam 라이브러리에서 게임 우클릭 > 속성 > 언어를 영어로 두세요. 한국어는 영어판 파일 자리에 들어갑니다. 음성은 게임 설정에서 일본어와 영어 중에 고를 수 있습니다.",
+      "게임을 완전히 종료하고 ZIP을 새 폴더에 모두 풉니다(안의 data.zip은 풀지 않습니다).",
+      "설치.cmd를 실행하면 설치 창이 열리고 Steam 라이브러리에서 찾은 게임 폴더가 채워집니다. 못 찾으면 [찾아보기...]로 고르거나 관리 → 로컬 파일 보기로 연 폴더를 창에 끌어다 놓습니다. 폴더를 확인하고 [설치]를 누릅니다.",
+      "영상까지 한글로 보려면 저장소의 Releases에서 동영상 ZIP(Megadimension-Neptunia-VIIR-Korean-Patch-Movie-v1.00.zip)도 받아 같은 방법으로 설치합니다. 순서는 상관없습니다.",
+    ],
+    caution: "본문·그림 ZIP에 게임 본체는 들어 있지 않습니다. 원본에서 바뀌는 부분만 담은 차분이라 정품 게임이 있어야 설치됩니다. 설치기가 내 PC의 원본을 SHA-256으로 확인하며, 게임 버전이 다르거나 다른 모드가 적용돼 있으면 아무것도 바꾸지 않고 멈춥니다. Windows 기본 PowerShell만 쓰며 따로 설치할 프로그램은 없습니다. 게임 폴더가 있는 드라이브에 본문·그림은 약 15GB(설치 뒤에는 원본 백업으로 약 13GB), 동영상은 약 4GB의 여유 공간이 필요합니다.",
+    notes: [
+      "제거: 설치한 ZIP의 원상복구.cmd를 실행해 창의 [원상복구]를 누릅니다(원본은 게임 폴더의 _ko_patch_backup과 _ko_patch_backup_movie에 보관됩니다). Steam 업데이트 전에는 먼저 원상복구하세요.",
+      "동영상 ZIP을 설치하지 않으면 영상 14개는 영어판 그대로 나옵니다.",
+      "이벤트 2개의 대사 34줄은 번역하지 않아 영어로 나옵니다.",
+      "영어로만 적힌 장식 그림과 엔딩 스태프롤의 사람·회사 이름은 원본 그대로입니다.",
+      "일부 메뉴와 확인 창은 글이 길어 칸 끝에 닿거나 넘칠 수 있습니다.",
+      "게임을 처음부터 끝까지 플레이하며 확인하지는 못했습니다. 글자가 깨지거나 잘린 화면이 있으면 Issues로 알려 주세요.",
+      "ZIP SHA-256: e6188cbfb423d8d1b0568bcc4775d40b30c7cdeb93d78b830884fd618e3ff6c8",
+      "동영상 ZIP SHA-256: 148a639c85a348ce2f2ff1d6e599fc1489d9e53867dc95de31982891c704bb31",
+    ],
+    credits: [],
+    changelog: [
+      { v: "v1.00", date: "2026-12-26", items: ["첫 배포: 스토리·대화 15,309개, 메뉴·아이템·도움말 등 11,896개", "그림 속 글자 3,707장 한글화", "오프닝과 이벤트 영상 11편 한글화(별도 ZIP)"] },
+    ],
+  },
+  {
     id: "ys-viii",
     title: "이스 VIII 라크리모사 오브 다나",
     original: "Ys VIII: Lacrimosa of Dana",
@@ -1017,6 +1057,7 @@ const PATCHES = [
 ];
 
 const NOTICES = [
+  { date: "2026-12-26", tag: "업데이트", title: "신차원게임 넵튠 VIIR 한글패치 v1.00", body: "Steam판 Megadimension Neptunia VIIR 한글패치를 공개했습니다. 스토리·대화 15,309개와 메뉴·아이템·도움말 등 11,896개 문구, 그림 속 글자 3,707장을 한국어로 바꿉니다. 영상 한글판은 저장소에서 별도 ZIP으로 받을 수 있습니다." },
   { date: "2026-12-25", tag: "업데이트", title: "사가 프론티어 2 리마스터 한글패치 v1.10", body: "선택지가 두 줄로 넘어가 마우스로 고를 때 누른 것과 다른 항목이 선택될 수 있던 문제를 고쳤습니다. 이전 판이 설치되어 있으면 원상복구 없이 새 판의 [설치]만 누르면 됩니다." },
   { date: "2026-12-25", tag: "업데이트", title: "사가 스칼렛 그레이스 야망 한글패치 v1.10", body: "글이 버튼 밖으로 나가던 선택지 2개를 고쳤습니다. 이전 판이 설치되어 있으면 원상복구 없이 새 판의 [설치]만 누르면 됩니다." },
   { date: "2026-12-25", tag: "업데이트", title: "로맨싱 사가 -민스트럴 송- 리마스터 한글패치 v1.10", body: "마을 의용군 메뉴 등에서 선택지가 두 줄로 넘어가 커서와 실제로 고르는 항목이 어긋나던 문제를 고쳤습니다. 이전 판이 설치되어 있으면 원상복구 없이 새 판의 [설치]만 누르면 됩니다." },
