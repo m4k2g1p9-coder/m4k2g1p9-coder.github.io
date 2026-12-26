@@ -304,8 +304,8 @@ export async function mountAdmin(root) {
 /* 관리자용 통계: 방문 (stats/{날짜}) */
 async function loadVisits({ fs, db }, box) {
   try {
-    const snap = await fs.getDocs(fs.query(fs.collection(db, "stats"), fs.orderBy(fs.documentId(), "desc"), fs.limit(60)));
-    const rows = snap.docs.map(d => ({ day: d.id, views: d.data().views || 0, visitors: d.data().visitors || 0 }));
+    const snap = await fs.getDocs(fs.collection(db, "stats"));
+    const rows = snap.docs.slice().sort((a, b) => b.id.localeCompare(a.id)).slice(0, 60).map(d => ({ day: d.id, views: d.data().views || 0, visitors: d.data().visitors || 0 }));
     if (!rows.length) { box.innerHTML = `<div class="board-msg">아직 기록이 없습니다. 사이트에 방문이 생기면 여기에 쌓입니다.</div>`; return; }
     const sum = (list, k) => list.reduce((a, r) => a + r[k], 0);
     const today = rows[0], week = rows.slice(0, 7), month = rows.slice(0, 30);
