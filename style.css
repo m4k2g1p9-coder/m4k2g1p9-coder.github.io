@@ -388,3 +388,18 @@ a.game-tag:hover{text-decoration:underline}
 .post .reply-form .foot{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .post .reply-form select{font:inherit;font-size:13.5px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
 .post .reply-form .note{flex:1;font-size:13px;color:var(--sub)}
+
+/* 오류 제보 사진 첨부 */
+.talk-form .attach{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.talk-form .attach-btn{cursor:pointer;font-size:13.5px;padding:6px 12px}
+.talk-form .attach-help{color:var(--faint);font-size:12.5px}
+.talk-form .attach-list{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.talk-form .attach-list:empty{display:none}
+.attach-item{position:relative;display:block;width:96px;height:72px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--soft)}
+.attach-item img{width:100%;height:100%;object-fit:cover;display:block}
+.attach-item button{position:absolute;top:3px;right:3px;width:22px;height:22px;border:0;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:15px;line-height:22px;padding:0;cursor:pointer}
+.post .post-imgs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;color:var(--faint);font-size:13px}
+.post .post-imgs img{width:160px;height:110px;object-fit:cover;border-radius:8px;border:1px solid var(--line);cursor:zoom-in;background:var(--soft)}
+.lightbox{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.lightbox img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
+@media (max-width:640px){.post .post-imgs img{width:calc(50% - 4px);height:96px}}

@@ -98,7 +98,13 @@ function postEl(doc, thread, extra) {
     del.textContent = "삭제";
     del.onclick = async () => {
       if (!confirm("이 글을 삭제할까요? 되돌릴 수 없습니다.")) return;
-      try { await fb.fs.deleteDoc(doc.ref); el.remove(); }
+      try {
+        if (d.images) {
+          const imgs = await fb.fs.getDocs(fb.fs.collection(doc.ref, "images"));
+          await Promise.all(imgs.docs.map(x => fb.fs.deleteDoc(x.ref)));
+        }
+        await fb.fs.deleteDoc(doc.ref); el.remove();
+      }
       catch (e) { alert("삭제하지 못했습니다: " + (e.code || e.message)); }
     };
     head.append(del);
@@ -106,8 +112,60 @@ function postEl(doc, thread, extra) {
   const body = document.createElement("p");
   body.textContent = d.body;
   el.append(head, body);
+  if (d.images) el.append(imagesEl(doc, d.images));
   if (d.reply) el.append(replyEl(d));
   return el;
+}
+
+/* 첨부 사진: threads/{스레드}/posts/{글}/images/{0|1|2} 문서에 { data: "data:image/webp;base64,…", w, h } */
+const MAX_IMG = 3;
+const IMG_CHARS = 600000;   // 문서 하나 1MiB 한도 안쪽 (보안 규칙은 700000)
+function imagesEl(doc, n) {
+  const box = document.createElement("div");
+  box.className = "post-imgs";
+  box.textContent = `사진 ${n}장 불러오는 중…`;
+  fb.fs.getDocs(fb.fs.collection(doc.ref, "images")).then(snap => {
+    box.textContent = "";
+    snap.docs.sort((a, b) => a.id.localeCompare(b.id)).forEach(x => {
+      const src = x.data().data;
+      if (typeof src !== "string" || !/^data:image\/(webp|jpeg|png);base64,/.test(src)) return;
+      const img = document.createElement("img");
+      img.src = src; img.alt = "첨부 사진"; img.loading = "lazy";
+      img.onclick = () => openLightbox(src);
+      box.append(img);
+    });
+  }).catch(() => { box.textContent = "사진을 불러오지 못했습니다."; });
+  return box;
+}
+function openLightbox(src) {
+  const lb = document.createElement("div");
+  lb.className = "lightbox";
+  const img = document.createElement("img");
+  img.src = src; img.alt = "첨부 사진";
+  lb.append(img);
+  const close = () => { lb.remove(); document.removeEventListener("keydown", esc); };
+  const esc = e => { if (e.key === "Escape") close(); };
+  lb.onclick = close;
+  document.addEventListener("keydown", esc);
+  document.body.append(lb);
+}
+/* 사진을 긴 변 1600px 이하 WebP(안 되면 JPEG)로 줄여 data URL로 */
+async function shrinkImage(file) {
+  const bmp = await createImageBitmap(file);
+  let side = 1600, q = 0.82, out = null;
+  for (let i = 0; i < 8; i++) {
+    const s = Math.min(1, side / Math.max(bmp.width, bmp.height));
+    const w = Math.max(1, Math.round(bmp.width * s)), h = Math.max(1, Math.round(bmp.height * s));
+    const c = document.createElement("canvas");
+    c.width = w; c.height = h;
+    c.getContext("2d").drawImage(bmp, 0, 0, w, h);
+    let url = c.toDataURL("image/webp", q);
+    if (!url.startsWith("data:image/webp")) url = c.toDataURL("image/jpeg", q);
+    out = { data: url, w, h };
+    if (url.length <= IMG_CHARS) return out;
+    if (q > 0.6) q -= 0.1; else side = Math.round(side * 0.8);
+  }
+  throw new Error("too-big");
 }
 
 /* 관리자 답변 */
@@ -193,6 +251,11 @@ export async function mountBoard(root, { thread, kinds, games, preset }) {
       </div>
       <textarea name="body" maxlength="1000" rows="4" required></textarea>
       <input name="website" class="hp" tabindex="-1" aria-hidden="true">
+      ${games ? `<div class="attach">
+        <label class="btn out attach-btn">사진 첨부<input type="file" accept="image/*" multiple hidden></label>
+        <small class="attach-help">최대 ${MAX_IMG}장 · 스크린샷은 글 칸에 Ctrl+V로 붙여넣어도 됩니다</small>
+        <div class="attach-list"></div>
+      </div>` : ""}
       <div class="row foot"><small class="count">0 / 1000</small><span class="note"></span><button class="btn fill" type="submit">남기기</button></div>
     </form>
     <div class="posts"></div>
@@ -209,6 +272,43 @@ export async function mountBoard(root, { thread, kinds, games, preset }) {
   const setPh = () => { ta.placeholder = ph[form.kind.value] || ph.guest; };
   form.addEventListener("change", setPh); setPh();
   ta.addEventListener("input", () => root.querySelector(".count").textContent = `${ta.value.length} / 1000`);
+
+  /* 사진 첨부 (오류 제보 게시판만) */
+  let pics = [];
+  const attachList = root.querySelector(".attach-list");
+  const drawPics = () => {
+    if (!attachList) return;
+    attachList.innerHTML = "";
+    pics.forEach((p, i) => {
+      const item = document.createElement("span");
+      item.className = "attach-item";
+      const img = document.createElement("img");
+      img.src = p.data; img.alt = "";
+      const x = document.createElement("button");
+      x.type = "button"; x.textContent = "×"; x.setAttribute("aria-label", "사진 빼기");
+      x.onclick = () => { pics.splice(i, 1); drawPics(); };
+      item.append(img, x);
+      attachList.append(item);
+    });
+  };
+  const addFiles = async files => {
+    const imgs = [...files].filter(f => f.type.startsWith("image/"));
+    for (const file of imgs) {
+      if (pics.length >= MAX_IMG) { note.textContent = `사진은 ${MAX_IMG}장까지 붙일 수 있어요.`; break; }
+      note.textContent = "사진 줄이는 중…";
+      try { pics.push(await shrinkImage(file)); note.textContent = ""; }
+      catch (e) { note.textContent = "이 사진은 붙일 수 없습니다. 다른 사진으로 해 주세요."; }
+      drawPics();
+    }
+  };
+  if (attachList) {
+    const fileInput = root.querySelector(".attach input[type=file]");
+    fileInput.onchange = () => { addFiles(fileInput.files); fileInput.value = ""; };
+    ta.addEventListener("paste", e => {
+      const files = [...(e.clipboardData?.files || [])];
+      if (files.some(f => f.type.startsWith("image/"))) { e.preventDefault(); addFiles(files); }
+    });
+  }
 
   const { fs, db, au, auth } = f;
   const col = fs.collection(db, "threads", thread, "posts");
@@ -238,7 +338,7 @@ export async function mountBoard(root, { thread, kinds, games, preset }) {
     try { lastAt = +localStorage.getItem("talk-last") || 0; } catch (e) {}
     const left = Math.ceil((lastAt + WAIT_SEC * 1000 - Date.now()) / 1000);
     if (left > 0) { note.textContent = `${left}초 뒤에 다시 남길 수 있어요.`; return; }
-    const btn = form.querySelector("button");
+    const btn = form.querySelector("button[type=submit]");
     btn.disabled = true; note.textContent = "올리는 중…";
     try {
       if (!au.currentUser) await auth.signInAnonymously(au);
@@ -247,10 +347,16 @@ export async function mountBoard(root, { thread, kinds, games, preset }) {
       batch.set(fs.doc(db, "limits", uid), { last: fs.serverTimestamp() });
       const post = { kind, name, body, createdAt: fs.serverTimestamp(), uid };
       if (games) post.game = game;
-      batch.set(fs.doc(col), post);
+      const ref = fs.doc(col);
+      if (games && pics.length) {
+        post.images = pics.length;
+        pics.forEach((p, i) => batch.set(fs.doc(ref, "images", String(i)), p));
+      }
+      batch.set(ref, post);
       await batch.commit();
       try { localStorage.setItem("talk-name", name); localStorage.setItem("talk-last", String(Date.now())); } catch (e) {}
       ta.value = ""; root.querySelector(".count").textContent = "0 / 1000";
+      pics = []; drawPics();
       note.textContent = "남겼습니다. 고맙습니다!";
       await load(true);
     } catch (e) {
