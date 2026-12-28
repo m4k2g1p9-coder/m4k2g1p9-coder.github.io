@@ -748,16 +748,16 @@ const PATCHES = [
     platforms: "Steam",
     status: "done",
     progress: null,
-    version: "v1.03",
+    version: "v1.13",
     gameVersion: "Steam판",
-    updated: "2026-12-26",
+    updated: "2026-12-28",
     size: "11.0MB",
-    file: "Ys-VI-Korean-Patch-v1.03.zip",
-    download: "https://github.com/m4k2g1p9-coder/ys-vi-korean-patch/releases/download/v1.03/Ys-VI-Korean-Patch-v1.03.zip",
+    file: "Ys-VI-Korean-Patch-v1.13.zip",
+    download: "https://github.com/m4k2g1p9-coder/ys-vi-korean-patch/releases/download/v1.13/Ys-VI-Korean-Patch-v1.13.zip",
     repo: "https://github.com/m4k2g1p9-coder/ys-vi-korean-patch",
     color: ["#bfe3e6", "#1f5a63"],
     cover: "img/ys-vi.jpg",
-    summary: "대사와 메뉴, 그림 속 글자, 설정 창을 한국어로 바꾸는 패치입니다. 장비·상점 등 일부 화면의 문구는 영어로 나옵니다.",
+    summary: "대사와 메뉴, 그림 속 글자, 설정 창을 한국어로 바꾸는 패치입니다. 장비·상점 등 일부 화면의 문구는 영어로 나옵니다. v1.13에서 한글이 한자로 나오던 문제를 고쳤습니다.",
     description: "Steam판 Ys VI: The Ark of Napishtim 비공식 한글패치입니다. 게임 파일은 들어 있지 않고, 설치할 때 내 PC의 게임 파일에 번역과 한글 글꼴을 덧입힙니다.",
     install: [
       "게임과 런처를 종료하고 ZIP을 새 폴더에 모두 풉니다.",
@@ -773,6 +773,7 @@ const PATCHES = [
     ],
     credits: [],
     changelog: [
+      { v: "v1.13", date: "2026-12-28", items: ["게임 폴더 경로에 한글·일본어 등이 들어 있거나 경로가 아주 길면 한글 대신 한자가 나와 중국어처럼 보이던 문제를 고쳤습니다. DX9판도 함께 고쳤습니다."] },
       { v: "v1.03", date: "2026-12-26", items: ["레벨 업·상태 회복·보스 이름처럼 작은 글꼴로 나오던 문구가 깨지지 않고 한글로 나옵니다.", "게임 설정 창(config.exe)의 글을 한글로 바꿨습니다.", "남아 있던 간판·안내 그림 9장을 한글로 바꿨습니다.", "번역 전수검사에서 찾은 대사·이름·그림 속 이름을 고쳤습니다."] },
       { v: "v0.93", date: "2026-12-14", items: ["게임 폴더를 확인하고 고를 수 있는 설치 창 추가", "번역 내용은 v0.92와 같음(v0.92 설치자는 다시 설치하지 않아도 됨)"] },
       { v: "v0.92", date: "2026-12-09", items: ["장비·불러오기·상점·리더보드에서 한글이 *로 깨지던 문제 수정(영어로 표시)", "주인공 이름 깨짐 수정, 도감 「아드노레」→「아돌」"] },
@@ -1119,6 +1120,7 @@ const PATCHES = [
 ];
 
 const NOTICES = [
+  { date: "2026-12-28", tag: "업데이트", title: "이스 VI 한글패치 v1.13", body: "게임 폴더 경로에 한글 등이 들어 있으면 한글 대신 한자가 나와 중국어처럼 보이던 문제를 고쳤습니다. 이전 판 위에 바로 설치하면 됩니다." },
   { date: "2026-12-28", tag: "업데이트", title: "이스 펠가나의 맹세 한글패치 v1.70", body: "게임 폴더 경로에 한글 등이 들어 있으면 한글 대신 한자가 나와 중국어처럼 보이던 문제를 고쳤습니다. 이전 판 위에 바로 설치하면 됩니다." },
   { date: "2026-12-26", tag: "업데이트", title: "캐슬바니아 애니버서리 컬렉션 한글패치 v1.10", body: "Castlevania Anniversary Collection 한글패치가 이제 Steam판에도 설치됩니다. v1.00은 Steam판의 파일 일부가 에픽게임즈판과 달라 설치가 멈췄습니다. 제보해 주셔서 고맙습니다. 에픽게임즈판에 이미 설치했다면 다시 설치하지 않아도 됩니다." },
   { date: "2026-12-26", tag: "업데이트", title: "파이널 판타지 VII 한글패치 v1.20", body: "번역 전수검사로 296건을 고치고, 엔딩·디스크 교체 안내·콘도르 요새·초코보 경주·잠수함 화면의 그림 글자를 한글로 바꾸거나 다듬었습니다. 이전 버전을 쓰고 있다면 그 버전의 InstallPatch.exe에서 먼저 복원한 뒤 설치하세요. 새로 바꾼 화면은 아직 게임에서 확인하지 못했으니, 이상한 곳이 보이면 제보해 주세요." },
