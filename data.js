@@ -636,23 +636,23 @@ const PATCHES = [
     platforms: "Steam",
     status: "done",
     progress: null,
-    version: "v1.60",
+    version: "v1.70",
     gameVersion: "Steam판",
-    updated: "2026-12-26",
+    updated: "2026-12-28",
     size: "81.4MB",
-    file: "Ys-Felghana-Korean-Patch-v1.60.zip",
-    download: "https://github.com/m4k2g1p9-coder/ys-felghana-korean-patch/releases/download/v1.60/Ys-Felghana-Korean-Patch-v1.60.zip",
+    file: "Ys-Felghana-Korean-Patch-v1.70.zip",
+    download: "https://github.com/m4k2g1p9-coder/ys-felghana-korean-patch/releases/download/v1.70/Ys-Felghana-Korean-Patch-v1.70.zip",
     repo: "https://github.com/m4k2g1p9-coder/ys-felghana-korean-patch",
     color: ["#c8b6e8", "#3a2466"],
     cover: "img/ys-felghana.jpg",
-    summary: "대사와 메뉴, 그림 속 글자, 설정 창, 오프닝 영상 자막을 한국어로 바꾸는 패치입니다. v1.60에서 작은 글자 깨짐을 고쳤습니다.",
+    summary: "대사와 메뉴, 그림 속 글자, 설정 창, 오프닝 영상 자막을 한국어로 바꾸는 패치입니다. v1.70에서 한글이 한자로 나오던 문제를 고쳤습니다.",
     description: "Steam판 Ys: The Oath in Felghana 비공식 한글패치입니다. 게임 파일은 들어 있지 않고, 설치할 때 내 PC의 게임 파일에 번역과 한글 글꼴을 덧입힙니다. 오프닝 영상(opening.avi)에도 한국어 자막을 넣었습니다.",
     install: [
       "게임과 런처를 종료하고 ZIP을 새 폴더에 모두 풉니다.",
       "설치 .bat 파일을 실행하면 설치 창이 열리고 Steam 라이브러리에서 찾은 게임 폴더가 채워집니다. 못 찾으면 [찾아보기...]로 고르거나 폴더를 창에 끌어다 놓습니다. 폴더를 확인하고 [설치]를 누릅니다.",
       "원본 파일은 게임 폴더의 KoreanPatch_Backup에 백업됩니다. 제거는 제거 .bat을 실행해 창의 [제거]를 누르거나 Steam '게임 파일 무결성 확인'으로 합니다.",
     ],
-    caution: "v1.00이 설치돼 있으면 v1.00의 제거를 먼저 실행하세요. v1.10~v1.50은 그대로 덮어 설치하면 됩니다.",
+    caution: "v1.00이 설치돼 있으면 v1.00의 제거를 먼저 실행하세요. v1.10~v1.60은 그대로 덮어 설치하면 됩니다.",
     notes: [
       "새로 바꾼 그림과 문구를 게임의 모든 화면에서 확인하지는 못했습니다. 이상한 글자나 자국이 보이면 화면과 함께 알려 주세요.",
       "도전과제 이름은 Steam 도전과제 ID로도 쓰여서 원문을 유지합니다.",
@@ -661,6 +661,7 @@ const PATCHES = [
     ],
     credits: [],
     changelog: [
+      { v: "v1.70", date: "2026-12-28", items: ["게임 폴더 경로에 한글·일본어 등이 들어 있거나 경로가 아주 길면 한글 대신 한자가 나와 중국어처럼 보이던 문제를 고쳤습니다. DX9판도 함께 고쳤습니다."] },
       { v: "v1.60", date: "2026-12-26", items: ["난이도·레벨 업·상태 이상·화면 안내처럼 작은 글꼴로 나오던 문구(78개)가 깨지지 않고 한글로 나옵니다.", "게임 설정 창(config.exe)의 글을 한글로 바꿨습니다.", "남아 있던 이야기 글 등 그림 7장을 한글로 바꿨습니다.", "번역 전수검사에서 찾은 대사·이름·그림 속 이름을 고쳤습니다."] },
       { v: "v1.50", date: "2026-12-14", items: ["게임 폴더를 확인하고 고를 수 있는 설치 창 추가", "번역 내용은 v1.40과 같음(v1.40 설치자는 다시 설치하지 않아도 됨)"] },
       { v: "v1.40", date: "2026-12-09", items: ["대사와 이름 표시에서 「아돌」이 깨지던 문제 수정", "도감의 「아드노레」를 「아돌」로 수정", "v1.30 위에 덮어 설치할 때 실패하던 문제 수정"] },
@@ -1118,6 +1119,7 @@ const PATCHES = [
 ];
 
 const NOTICES = [
+  { date: "2026-12-28", tag: "업데이트", title: "이스 펠가나의 맹세 한글패치 v1.70", body: "게임 폴더 경로에 한글 등이 들어 있으면 한글 대신 한자가 나와 중국어처럼 보이던 문제를 고쳤습니다. 이전 판 위에 바로 설치하면 됩니다." },
   { date: "2026-12-26", tag: "업데이트", title: "캐슬바니아 애니버서리 컬렉션 한글패치 v1.10", body: "Castlevania Anniversary Collection 한글패치가 이제 Steam판에도 설치됩니다. v1.00은 Steam판의 파일 일부가 에픽게임즈판과 달라 설치가 멈췄습니다. 제보해 주셔서 고맙습니다. 에픽게임즈판에 이미 설치했다면 다시 설치하지 않아도 됩니다." },
   { date: "2026-12-26", tag: "업데이트", title: "파이널 판타지 VII 한글패치 v1.20", body: "번역 전수검사로 296건을 고치고, 엔딩·디스크 교체 안내·콘도르 요새·초코보 경주·잠수함 화면의 그림 글자를 한글로 바꾸거나 다듬었습니다. 이전 버전을 쓰고 있다면 그 버전의 InstallPatch.exe에서 먼저 복원한 뒤 설치하세요. 새로 바꾼 화면은 아직 게임에서 확인하지 못했으니, 이상한 곳이 보이면 제보해 주세요." },
   { date: "2026-12-26", tag: "업데이트", title: "캐슬바니아 애니버서리 컬렉션 한글패치 v1.00", body: "Castlevania Anniversary Collection PC판 한글패치를 공개했습니다. 수록작 8개의 대사·스토리·엔딩 261개와 메뉴·이름·제작진 등 627개 문구, 모음집 메뉴와 기념 자료집 그림 176장을 한국어로 바꿉니다. 에픽게임즈판으로 확인했고, 다른 상점판은 게임 폴더를 직접 지정해 설치할 수 있습니다." },
