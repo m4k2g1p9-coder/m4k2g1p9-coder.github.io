@@ -674,16 +674,16 @@ const PATCHES = [
     platforms: "Steam",
     status: "done",
     progress: null,
-    version: "v1.20",
+    version: "v1.30",
     gameVersion: "Steam판",
-    updated: "2026-12-26",
+    updated: "2026-12-28",
     size: "270MB",
-    file: "Ys-Origin-Korean-Patch-v1.20.zip",
-    download: "https://github.com/m4k2g1p9-coder/ys-origin-korean-patch/releases/download/v1.20/Ys-Origin-Korean-Patch-v1.20.zip",
+    file: "Ys-Origin-Korean-Patch-v1.30.zip",
+    download: "https://github.com/m4k2g1p9-coder/ys-origin-korean-patch/releases/download/v1.30/Ys-Origin-Korean-Patch-v1.30.zip",
     repo: "https://github.com/m4k2g1p9-coder/ys-origin-korean-patch",
     color: ["#efe6cf", "#7a5a1c"],
     cover: "img/ys-origin.jpg",
-    summary: "대사, 지역·인물·아이템 설명, 메뉴, 그림 글자, 프롤로그 영상 자막까지 한국어로 바꾸는 패치입니다.",
+    summary: "대사, 지역·인물·아이템 설명, 메뉴, 그림 글자, 프롤로그 영상 자막까지 한국어로 바꾸는 패치입니다. v1.30에서 한글이 한자로 나오던 문제를 고쳤습니다.",
     description: "Steam판 Ys Origin 비공식 한글패치입니다. 게임 파일은 들어 있지 않고, 설치할 때 내 PC의 게임 파일에 번역과 한글 글꼴을 덧입힙니다. 대사·화자 이름·이벤트 문장·지역 이름·인물/아이템 설명, 실행 파일 메뉴 문구, 옵션 버튼·확인창·보스/지역 이름표·도감 카드·튜토리얼 같은 그림 글자, 프롤로그 영상 자막을 포함합니다.",
     install: [
       "게임과 런처를 종료하고 ZIP을 새 폴더에 모두 풉니다.",
@@ -692,13 +692,14 @@ const PATCHES = [
     ],
     caution: "한글은 일본어 데이터 자리에 들어갑니다. Steam 언어가 영어·한국어처럼 데이터가 없는 언어일 때 패치된 실행 파일이 이 데이터를 씁니다. 자세한 설정은 ZIP 안의 읽어보기.txt를 보세요.",
     notes: [
-      "이전 판(v1.0, v1.10)이 설치되어 있으면 제거하지 않고 그 위에 바로 설치하면 됩니다.",
+      "이전 판(v1.00~v1.20)이 설치되어 있으면 제거하지 않고 그 위에 바로 설치하면 됩니다.",
       "대사 말투 검수(높임법·호칭·어미 정리) 183건을 반영했습니다.",
       "도전과제 이름은 원문을 유지합니다.",
       "글꼴은 SIL Open Font License 1.1 글꼴(나눔고딕, Noto Sans/Serif KR)을 씁니다. 라이선스 문서는 ZIP의 licenses 폴더에 있습니다.",
     ],
     credits: [],
     changelog: [
+      { v: "v1.30", date: "2026-12-28", items: ["게임 폴더 경로에 한글·일본어 등이 들어 있거나 경로가 아주 길면 한글 대신 한자가 나와 중국어처럼 보이던 문제를 고쳤습니다."] },
       { v: "v1.20", date: "2026-12-26", items: ["Steam에서 새로 받은 게임에 설치할 때 \"원본과 다른 파일이 있습니다: data.na\"라며 멈추던 문제를 고쳤습니다.", "레벨 업·상태 이상·보스 이름·층 이름처럼 작은 글꼴로 나오던 문구(122개)가 깨지지 않고 한글로 나옵니다.", "번역 전수검사에서 찾은 오역·오타·이름 표기를 고쳤습니다.", "일본어로 남아 있던 그림 20장(에멜 부족 알림, 강화 확인 창, 번개·불 스킬 설명 제목, 간판 등)과 전투 문구 \"다리 방어\"·\"방어\"를 한글로 바꿨습니다."] },
       { v: "v1.10", date: "2026-12-14", items: ["게임 폴더를 확인하고 고를 수 있는 설치 창 추가", "번역 내용은 v1.00과 같음(v1.00 설치자는 다시 설치하지 않아도 됨)"] },
       { v: "v1.00", date: "2026-12-09", items: ["첫 배포: 대사·메뉴·그림 글자·프롤로그 자막 한국어화", "대사 말투 검수 183건 반영"] },
@@ -1120,6 +1121,7 @@ const PATCHES = [
 ];
 
 const NOTICES = [
+  { date: "2026-12-28", tag: "업데이트", title: "이스 오리진 한글패치 v1.30", body: "게임 폴더 경로에 한글 등이 들어 있으면 한글 대신 한자가 나와 중국어처럼 보이던 문제를 고쳤습니다. 이전 판 위에 바로 설치하면 됩니다." },
   { date: "2026-12-28", tag: "업데이트", title: "이스 VI 한글패치 v1.13", body: "게임 폴더 경로에 한글 등이 들어 있으면 한글 대신 한자가 나와 중국어처럼 보이던 문제를 고쳤습니다. 이전 판 위에 바로 설치하면 됩니다." },
   { date: "2026-12-28", tag: "업데이트", title: "이스 펠가나의 맹세 한글패치 v1.70", body: "게임 폴더 경로에 한글 등이 들어 있으면 한글 대신 한자가 나와 중국어처럼 보이던 문제를 고쳤습니다. 이전 판 위에 바로 설치하면 됩니다." },
   { date: "2026-12-26", tag: "업데이트", title: "캐슬바니아 애니버서리 컬렉션 한글패치 v1.10", body: "Castlevania Anniversary Collection 한글패치가 이제 Steam판에도 설치됩니다. v1.00은 Steam판의 파일 일부가 에픽게임즈판과 달라 설치가 멈췄습니다. 제보해 주셔서 고맙습니다. 에픽게임즈판에 이미 설치했다면 다시 설치하지 않아도 됩니다." },
