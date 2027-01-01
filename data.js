@@ -466,12 +466,12 @@ const PATCHES = [
     platforms: "Steam",
     status: "done",
     progress: null,
-    version: "v1.10",
+    version: "v1.20",
     gameVersion: "Steam판 (빌드 20264372)",
-    updated: "2026-12-26",
+    updated: "2027-01-01",
     size: "27.7MB",
-    file: "SaGa-Emerald-Beyond-Korean-Patch-v1.10.zip",
-    download: "https://github.com/m4k2g1p9-coder/saga-emerald-beyond-korean-patch/releases/download/v1.10/SaGa-Emerald-Beyond-Korean-Patch-v1.10.zip",
+    file: "SaGa-Emerald-Beyond-Korean-Patch-v1.20.zip",
+    download: "https://github.com/m4k2g1p9-coder/saga-emerald-beyond-korean-patch/releases/download/v1.20/SaGa-Emerald-Beyond-Korean-Patch-v1.20.zip",
     repo: "https://github.com/m4k2g1p9-coder/saga-emerald-beyond-korean-patch",
     color: ["#2fbf71", "#3a1408"],
     cover: "img/saga-emerald-beyond.jpg",
@@ -489,10 +489,11 @@ const PATCHES = [
       "영문 로고와 VICTORY 같은 영어 그림, 회사 로고는 원본 그대로입니다.",
       "긴 설명은 줄바꿈이 어색하거나 창에 꽉 차게 보일 수 있습니다.",
       "게임을 처음부터 끝까지 플레이하며 확인하지는 못했습니다. 글자가 깨지거나 잘린 화면이 있으면 Issues로 알려 주세요.",
-      "ZIP SHA-256: 4f23d7772fdaf8dfae7e40edaf28f23398684624034bcade5a9351a5089c1b02",
+      "ZIP SHA-256: c0f0562cfe040149a9b6952c1bc1d57f98ff01a40652902ad9a066961e7a7dbc",
     ],
     credits: [],
     changelog: [
+      { v: "v1.20", date: "2027-01-01", items: ["일부 게임 파일만 원본과 달라 설치가 멈출 때, 게임 업데이트 때문이라고 잘못 읽히던 안내를 고치고 Steam 파일 무결성 검사 방법을 알려 줌", "설치가 멈추면 문제가 된 파일의 크기와 해시를 기록에 남김", "번역·그림·글꼴은 v1.10과 같음"] },
       { v: "v1.10", date: "2026-12-26", items: ["한글 글자의 크기와 간격을 한 단계씩 줄여, 글자가 서로 붙거나 겹쳐 보이던 문제와 줄넘침을 줄임", "이전 판이 설치된 상태에서 바로 새 판을 설치할 수 있게 함"] },
       { v: "v1.00", date: "2026-12-23", items: ["첫 배포: 대사·메뉴·설명 76,000여 개", "그림 속 글자 114장 한글화(붓글씨 연출 포함)"] },
     ],
@@ -1281,6 +1282,7 @@ const PATCHES = [
 ];
 
 const NOTICES = [
+  { date: "2027-01-01", tag: "업데이트", title: "사가 에메랄드 비욘드 한글패치 v1.20", body: "일부 게임 파일이 원본과 달라 설치가 멈출 때, 해결 방법(Steam 파일 무결성 검사)을 바로 알려 주도록 설치 창을 고쳤습니다. 번역은 v1.10과 같아서, 이미 v1.10을 설치하셨다면 다시 받지 않으셔도 됩니다." },
   { date: "2027-01-01", tag: "업데이트", title: "엘 샤다이 한글패치 v1.00", body: "Steam판 El Shaddai ASCENSION OF THE METATRON 한글패치를 공개했습니다. 자막과 클리어 특전 소설 1,900여 개, 메뉴·아이템·도움말·런처 등 1,500여 개 문구, 그림 속 글자를 한국어로 바꿉니다." },
   { date: "2027-01-01", tag: "업데이트", title: "소울 노마드 한글패치 v1.00", body: "Steam판 Soul Nomad & the World Eaters 한글패치를 공개했습니다. 대화 15,991개와 메뉴·아이템·도움말 등 5,548개 문구, 그림 속 글자를 한국어로 바꿉니다." },
   { date: "2027-01-01", tag: "업데이트", title: "팬텀 브레이브 한글패치 v1.00", body: "Steam판 Phantom Brave PC 한글패치를 공개했습니다. 대화 6,694개와 메뉴·아이템·기술·도움말 등 4,600여 개 문구, 그림 속 글자를 한국어로 바꿉니다." },
